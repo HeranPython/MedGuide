@@ -1,0 +1,4200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MedGuide — What We Get Wrong</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+>
+
+<style>
+
+/* =========================================================
+   MEDGUIDE — BRIGHT APP STYLE
+========================================================= */
+
+:root{
+    --ink:#073f3a;
+    --cream:#fffdf5;
+    --white:#ffffff;
+
+    --theme:#ff4f64;
+    --theme2:#ff8a4c;
+    --theme-soft:#fff0e9;
+    --theme-dark:#e52d50;
+
+    --yellow:#ffd447;
+    --cyan:#23c7c9;
+    --blue:#3498ff;
+    --purple:#a66cff;
+    --green:#29c58a;
+
+    --shadow:0 18px 50px rgba(7,63,58,.10);
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(255,212,71,.22),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 95% 20%,
+            rgba(35,199,201,.18),
+            transparent 26%
+        ),
+        radial-gradient(
+            circle at 70% 90%,
+            rgba(166,108,255,.13),
+            transparent 28%
+        ),
+        var(--cream);
+
+    color:var(--ink);
+
+    font-family:"DM Sans",sans-serif;
+
+    transition:
+        background .7s ease;
+}
+
+
+/* =========================================================
+   MINIMAL HEADER
+========================================================= */
+
+.app-header{
+
+    position:sticky;
+
+    top:0;
+
+    z-index:1000;
+
+    height:68px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 27px;
+
+    background:rgba(255,253,245,.72);
+
+    backdrop-filter:blur(20px);
+
+    -webkit-backdrop-filter:blur(20px);
+}
+
+.logo{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:25px;
+
+    font-weight:800;
+
+    letter-spacing:-1px;
+
+    cursor:pointer;
+}
+
+.header-actions{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:4px;
+}
+
+.icon-btn{
+
+    width:40px;
+
+    height:40px;
+
+    border:0;
+
+    background:transparent;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--ink);
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.icon-btn:hover{
+
+    background:white;
+
+    color:var(--theme);
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 8px 20px rgba(7,63,58,.08);
+}
+
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+.intro{
+
+    max-width:1050px;
+
+    margin:auto;
+
+    text-align:center;
+
+    padding:
+        80px
+        22px
+        55px;
+
+    animation:rise .8s ease both;
+}
+
+.intro-kicker{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    padding:8px 15px;
+
+    border-radius:100px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff1a8,
+            #bff8ed
+        );
+
+    color:#17665d;
+
+    font-size:11px;
+
+    font-weight:800;
+
+    letter-spacing:1.1px;
+
+    text-transform:uppercase;
+
+    margin-bottom:22px;
+}
+
+.intro h1{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(46px,8vw,82px);
+
+    line-height:.95;
+
+    letter-spacing:-4px;
+
+    color:var(--ink);
+}
+
+.intro h1 span{
+
+    display:inline-block;
+
+    color:var(--theme);
+
+    background:
+        linear-gradient(
+            90deg,
+            #ff4560,
+            #ff8a4c,
+            #ffca3a
+        );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+}
+
+.intro p{
+
+    max-width:680px;
+
+    margin:24px auto 0;
+
+    color:#607773;
+
+    font-size:16px;
+
+    line-height:1.75;
+}
+
+
+/* =========================================================
+   TOPIC LIST
+========================================================= */
+
+.topic-area{
+
+    width:min(1060px,calc(100% - 32px));
+
+    margin:auto auto 90px;
+}
+
+.topic-heading{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:end;
+
+    margin-bottom:20px;
+
+    padding:0 6px;
+}
+
+.topic-heading h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:29px;
+
+    letter-spacing:-1px;
+}
+
+.topic-heading p{
+
+    color:#8a9995;
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   TOPICS — NOT BUTTONS
+========================================================= */
+
+.topic-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+}
+
+.topic{
+
+    position:relative;
+
+    min-height:105px;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:
+        15px
+        18px;
+
+    border-radius:27px;
+
+    background:white;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    border:1px solid rgba(7,63,58,.045);
+
+    transition:
+        transform .35s cubic-bezier(.2,.8,.2,1),
+        box-shadow .35s ease;
+}
+
+.topic:hover{
+
+    transform:translateX(8px);
+
+    box-shadow:
+        0 16px 35px rgba(7,63,58,.10);
+}
+
+.topic::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    top:0;
+
+    bottom:0;
+
+    width:7px;
+
+    background:var(--topic-color);
+}
+
+.topic::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:220px;
+
+    height:220px;
+
+    border-radius:50%;
+
+    right:-110px;
+
+    top:-70px;
+
+    background:var(--topic-color);
+
+    opacity:.10;
+
+    transition:.5s ease;
+}
+
+.topic:hover::after{
+
+    transform:scale(1.5);
+
+    opacity:.16;
+}
+
+.topic-icon{
+
+    width:70px;
+
+    height:70px;
+
+    flex:0 0 70px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:23px;
+
+    margin-right:20px;
+
+    background:var(--topic-soft);
+
+    color:var(--topic-color);
+
+    font-size:27px;
+
+    position:relative;
+
+    z-index:2;
+
+    transition:.35s ease;
+}
+
+.topic:hover .topic-icon{
+
+    transform:
+        rotate(-7deg)
+        scale(1.08);
+}
+
+.topic-info{
+
+    position:relative;
+
+    z-index:2;
+
+    flex:1;
+}
+
+.topic-info h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:23px;
+
+    letter-spacing:-.4px;
+
+    margin-bottom:4px;
+}
+
+.topic-info p{
+
+    color:#71837e;
+
+    font-size:13px;
+}
+
+.topic-number{
+
+    position:relative;
+
+    z-index:2;
+
+    padding-right:18px;
+
+    color:#a3afac;
+
+    font-family:"Playfair Display",serif;
+
+    font-size:13px;
+}
+
+.topic-arrow{
+
+    position:relative;
+
+    z-index:2;
+
+    width:38px;
+
+    height:38px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:var(--topic-color);
+
+    background:var(--topic-soft);
+
+    transition:.3s ease;
+}
+
+.topic:hover .topic-arrow{
+
+    background:var(--topic-color);
+
+    color:white;
+
+    transform:translateX(4px);
+}
+
+
+/* =========================================================
+   EXPERIENCE
+========================================================= */
+
+.experience{
+
+    display:none;
+
+    position:relative;
+
+    min-height:calc(100vh - 68px);
+
+    padding:
+        40px
+        20px
+        100px;
+
+    overflow:hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            var(--theme-soft),
+            transparent 45%
+        );
+}
+
+.experience.active{
+
+    display:block;
+
+    animation:
+        pageEnter
+        .65s
+        ease both;
+}
+
+.experience-inner{
+
+    position:relative;
+
+    z-index:5;
+
+    max-width:900px;
+
+    margin:auto;
+}
+
+
+/* =========================================================
+   FLOATING SYMBOLS
+========================================================= */
+
+.floating{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+}
+
+.floating i{
+
+    position:absolute;
+
+    color:var(--theme);
+
+    opacity:.13;
+
+    font-size:35px;
+
+    animation:
+        drift
+        var(--speed)
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.floating i:nth-child(1){
+    left:6%;
+    top:14%;
+}
+
+.floating i:nth-child(2){
+    left:17%;
+    top:65%;
+}
+
+.floating i:nth-child(3){
+    right:8%;
+    top:19%;
+}
+
+.floating i:nth-child(4){
+    right:18%;
+    top:68%;
+}
+
+.floating i:nth-child(5){
+    left:48%;
+    top:18%;
+}
+
+.floating i:nth-child(6){
+    right:45%;
+    bottom:10%;
+}
+
+
+/* =========================================================
+   TOPIC HEADER
+========================================================= */
+
+.topic-top{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:30px;
+
+    animation:
+        rise
+        .6s
+        ease both;
+}
+
+.topic-back{
+
+    width:43px;
+
+    height:43px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:var(--ink);
+
+    box-shadow:
+        0 8px 25px rgba(7,63,58,.08);
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.topic-back:hover{
+
+    color:var(--theme);
+
+    transform:
+        translateX(-4px);
+}
+
+.topic-main-icon{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:22px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--theme),
+            var(--theme2)
+        );
+
+    font-size:27px;
+
+    box-shadow:
+        0 15px 35px
+        color-mix(
+            in srgb,
+            var(--theme) 28%,
+            transparent
+        );
+
+    animation:
+        pop
+        .7s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+.topic-top h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(30px,5vw,47px);
+
+    letter-spacing:-1.5px;
+}
+
+.topic-top p{
+
+    color:#7b8b87;
+
+    font-size:12px;
+
+    margin-top:3px;
+}
+
+
+/* =========================================================
+   HERO TILE
+========================================================= */
+
+.hero-tile{
+
+    position:relative;
+
+    overflow:hidden;
+
+    padding:
+        48px
+        40px;
+
+    border-radius:39px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--theme),
+            var(--theme2)
+        );
+
+    box-shadow:
+        0 28px 65px
+        color-mix(
+            in srgb,
+            var(--theme) 25%,
+            transparent
+        );
+
+    animation:
+        heroIn
+        .75s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+.hero-tile::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:300px;
+
+    height:300px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.11;
+
+    right:-110px;
+
+    top:-140px;
+}
+
+.hero-tile::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:white;
+
+    opacity:.08;
+
+    left:-45px;
+
+    bottom:-60px;
+}
+
+.hero-label{
+
+    font-size:10px;
+
+    font-weight:800;
+
+    letter-spacing:1.7px;
+
+    text-transform:uppercase;
+
+    opacity:.75;
+
+    margin-bottom:13px;
+}
+
+.hero-tile h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(38px,7vw,66px);
+
+    letter-spacing:-2.5px;
+
+    line-height:.98;
+}
+
+.hero-tile p{
+
+    max-width:680px;
+
+    margin-top:17px;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+    opacity:.91;
+}
+
+
+/* =========================================================
+   MISLEADS
+========================================================= */
+
+.misleads{
+
+    margin-top:40px;
+}
+
+.mislead{
+
+    position:relative;
+
+    display:grid;
+
+    grid-template-columns:70px 1fr;
+
+    gap:22px;
+
+    padding:
+        29px
+        10px;
+
+    border-bottom:
+        1px solid
+        rgba(7,63,58,.09);
+
+    animation:
+        textIn
+        .55s
+        ease both;
+
+    animation-delay:
+        calc(var(--i) * 80ms);
+}
+
+.mislead:first-child{
+
+    border-top:
+        1px solid
+        rgba(7,63,58,.09);
+}
+
+.mislead-number{
+
+    width:52px;
+
+    height:52px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:18px;
+
+    color:var(--theme);
+
+    background:var(--theme-soft);
+
+    font-family:"Playfair Display",serif;
+
+    font-size:18px;
+
+    font-weight:800;
+}
+
+.mislead-content h4{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:22px;
+
+    letter-spacing:-.5px;
+
+    margin-bottom:8px;
+}
+
+.mislead-content p{
+
+    max-width:690px;
+
+    color:#647773;
+
+    font-size:13.5px;
+
+    line-height:1.7;
+}
+
+.safe-line{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    margin-top:12px;
+
+    color:#159b7b;
+
+    font-size:11.5px;
+
+    font-weight:800;
+}
+
+.safe-line i{
+
+    font-size:12px;
+}
+
+
+/* =========================================================
+   QUIZ INVITATION — MORE LIKE AN APP PROMPT
+========================================================= */
+
+.quiz-invite{
+
+    position:relative;
+
+    margin-top:50px;
+
+    padding:
+        43px
+        30px;
+
+    text-align:center;
+
+    border-radius:36px;
+
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff6c9,
+            #e9fff8
+        );
+
+    border:
+        1px solid
+        rgba(7,63,58,.06);
+
+    animation:
+        heroIn
+        .7s
+        ease both;
+}
+
+.quiz-invite::before{
+
+    content:"✦";
+
+    position:absolute;
+
+    right:9%;
+
+    top:17px;
+
+    color:#ffbd24;
+
+    font-size:40px;
+
+    animation:
+        sparkle
+        2s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.quiz-invite::after{
+
+    content:"✦";
+
+    position:absolute;
+
+    left:8%;
+
+    bottom:18px;
+
+    color:#23c7c9;
+
+    font-size:25px;
+
+    animation:
+        sparkle
+        2.5s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.quiz-symbol{
+
+    width:68px;
+
+    height:68px;
+
+    margin:0 auto 16px;
+
+    border-radius:23px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:white;
+
+    color:var(--theme);
+
+    font-size:28px;
+
+    box-shadow:
+        0 10px 25px rgba(7,63,58,.08);
+}
+
+.quiz-invite h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:31px;
+
+    letter-spacing:-.8px;
+
+    margin-bottom:8px;
+}
+
+.quiz-invite p{
+
+    max-width:540px;
+
+    margin:auto;
+
+    color:#687a75;
+
+    font-size:13px;
+
+    line-height:1.7;
+}
+
+
+/* TEXT-LIKE ACTION */
+
+.start-quiz{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:9px;
+
+    margin-top:19px;
+
+    padding:0;
+
+    border:0;
+
+    background:none;
+
+    color:var(--theme);
+
+    font-family:inherit;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    cursor:pointer;
+}
+
+.start-quiz i{
+
+    transition:.25s ease;
+}
+
+.start-quiz:hover i{
+
+    transform:translateX(5px);
+}
+
+
+/* =========================================================
+   QUIZ
+========================================================= */
+
+.quiz-inner{
+
+    max-width:800px;
+
+    margin:auto;
+
+    position:relative;
+
+    z-index:5;
+}
+
+.quiz-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:18px;
+}
+
+.quiz-back{
+
+    width:43px;
+
+    height:43px;
+
+    border:0;
+
+    border-radius:50%;
+
+    background:white;
+
+    color:var(--ink);
+
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 22px rgba(7,63,58,.08);
+}
+
+.quiz-counter{
+
+    color:var(--theme);
+
+    font-size:12px;
+
+    font-weight:800;
+}
+
+.progress{
+
+    width:100%;
+
+    height:7px;
+
+    background:#e8eeeb;
+
+    border-radius:99px;
+
+    overflow:hidden;
+
+    margin-bottom:28px;
+}
+
+.progress-bar{
+
+    height:100%;
+
+    width:10%;
+
+    border-radius:99px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--theme),
+            var(--theme2)
+        );
+
+    transition:width .4s ease;
+}
+
+
+/* =========================================================
+   QUESTION
+========================================================= */
+
+.question{
+
+    background:white;
+
+    border-radius:34px;
+
+    padding:
+        38px
+        30px;
+
+    box-shadow:var(--shadow);
+
+    animation:
+        questionIn
+        .45s
+        ease both;
+}
+
+.question h3{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(26px,5vw,38px);
+
+    line-height:1.18;
+
+    letter-spacing:-1px;
+
+    margin-bottom:25px;
+}
+
+
+/* OPTIONS — NOT BUTTON LOOKING */
+
+.options{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:0;
+}
+
+.option{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    width:100%;
+
+    padding:
+        17px
+        4px;
+
+    border:0;
+
+    border-bottom:
+        1px solid
+        rgba(7,63,58,.08);
+
+    background:none;
+
+    color:var(--ink);
+
+    text-align:left;
+
+    font-family:inherit;
+
+    font-size:14px;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.option:first-child{
+
+    border-top:
+        1px solid
+        rgba(7,63,58,.08);
+}
+
+.option-letter{
+
+    width:35px;
+
+    height:35px;
+
+    flex:0 0 35px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:#f2f6f4;
+
+    color:#71817d;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    transition:.25s ease;
+}
+
+.option:hover{
+
+    padding-left:8px;
+
+    color:var(--theme);
+}
+
+.option:hover .option-letter{
+
+    background:var(--theme-soft);
+
+    color:var(--theme);
+}
+
+.option.selected{
+
+    color:var(--theme);
+
+    font-weight:800;
+
+    padding-left:8px;
+}
+
+.option.selected .option-letter{
+
+    background:var(--theme);
+
+    color:white;
+}
+
+
+/* NEXT IS ALSO TEXT */
+
+.next{
+
+    display:block;
+
+    margin:
+        20px
+        0
+        0
+        auto;
+
+    border:0;
+
+    background:none;
+
+    color:var(--theme);
+
+    font-family:inherit;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    cursor:pointer;
+
+    opacity:.3;
+
+    pointer-events:none;
+
+    transition:.25s ease;
+}
+
+.next.ready{
+
+    opacity:1;
+
+    pointer-events:auto;
+}
+
+.next:hover{
+
+    transform:translateX(4px);
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+.result{
+
+    display:none;
+
+    max-width:700px;
+
+    margin:35px auto;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:10;
+}
+
+.result.active{
+
+    display:block;
+
+    animation:
+        heroIn
+        .7s
+        ease both;
+}
+
+.trophy{
+
+    position:relative;
+
+    width:150px;
+
+    height:150px;
+
+    margin:auto;
+}
+
+.trophy-main{
+
+    position:absolute;
+
+    inset:28px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--yellow),
+            #ff9f43
+        );
+
+    color:white;
+
+    font-size:42px;
+
+    box-shadow:
+        0 20px 45px rgba(255,166,43,.25);
+
+    animation:
+        trophy
+        .8s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+.trophy-star{
+
+    position:absolute;
+
+    color:#ffb923;
+
+    font-size:24px;
+
+    animation:
+        starFloat
+        2s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.trophy-star:nth-child(1){
+    left:5px;
+    top:40px;
+}
+
+.trophy-star:nth-child(2){
+    right:4px;
+    top:25px;
+}
+
+.trophy-star:nth-child(3){
+    left:22px;
+    bottom:18px;
+}
+
+.trophy-star:nth-child(4){
+    right:22px;
+    bottom:12px;
+}
+
+.result h2{
+
+    font-family:"Playfair Display",serif;
+
+    font-size:
+        clamp(38px,7vw,60px);
+
+    letter-spacing:-2px;
+
+    margin-bottom:5px;
+}
+
+.score{
+
+    font-size:48px;
+
+    font-weight:800;
+
+    color:var(--theme);
+
+    margin:8px 0 10px;
+}
+
+.result p{
+
+    max-width:550px;
+
+    margin:auto;
+
+    color:#697a76;
+
+    font-size:14px;
+
+    line-height:1.75;
+}
+
+.result-links{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:24px;
+
+    margin-top:25px;
+}
+
+.result-link{
+
+    border:0;
+
+    background:none;
+
+    color:var(--theme);
+
+    font-family:inherit;
+
+    font-weight:800;
+
+    font-size:12px;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+.result-link:hover{
+
+    transform:translateY(-2px);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer{
+
+    text-align:center;
+
+    padding:
+        25px
+        20px
+        50px;
+
+    color:#899793;
+
+    font-size:11px;
+}
+
+.footer strong{
+    color:var(--ink);
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes rise{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pageEnter{
+
+    from{
+        opacity:0;
+        transform:scale(.985);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes heroIn{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(25px)
+            scale(.98);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+@keyframes textIn{
+
+    from{
+        opacity:0;
+        transform:translateY(18px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes pop{
+
+    0%{
+        opacity:0;
+        transform:scale(.5) rotate(-15deg);
+    }
+
+    70%{
+        transform:scale(1.1) rotate(4deg);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1) rotate(0);
+    }
+}
+
+@keyframes drift{
+
+    from{
+        transform:
+            translateY(0)
+            rotate(-8deg);
+    }
+
+    to{
+        transform:
+            translateY(-25px)
+            rotate(10deg);
+    }
+}
+
+@keyframes questionIn{
+
+    from{
+        opacity:0;
+        transform:translateX(20px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+@keyframes trophy{
+
+    0%{
+        opacity:0;
+        transform:scale(.2) rotate(-20deg);
+    }
+
+    70%{
+        transform:scale(1.12) rotate(5deg);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1) rotate(0);
+    }
+}
+
+@keyframes starFloat{
+
+    from{
+        transform:translateY(0) rotate(-8deg);
+    }
+
+    to{
+        transform:translateY(-9px) rotate(8deg);
+    }
+}
+
+@keyframes sparkle{
+
+    from{
+        transform:
+            translateY(0)
+            rotate(0);
+    }
+
+    to{
+        transform:
+            translateY(-8px)
+            rotate(15deg);
+    }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:650px){
+
+    .app-header{
+
+        height:62px;
+
+        padding:0 12px;
+    }
+
+    .logo{
+        font-size:21px;
+    }
+
+    .icon-btn{
+
+        width:36px;
+
+        height:36px;
+    }
+
+    .intro{
+
+        padding:
+            55px
+            17px
+            40px;
+    }
+
+    .intro h1{
+
+        letter-spacing:-2.5px;
+    }
+
+    .intro p{
+
+        font-size:14px;
+    }
+
+    .topic-area{
+
+        width:
+            calc(100% - 18px);
+    }
+
+    .topic-heading{
+
+        display:block;
+
+        margin-bottom:15px;
+    }
+
+    .topic-heading p{
+
+        margin-top:4px;
+    }
+
+    .topic{
+
+        min-height:91px;
+
+        padding:
+            12px
+            13px;
+
+        border-radius:23px;
+    }
+
+    .topic-icon{
+
+        width:53px;
+
+        height:53px;
+
+        flex-basis:53px;
+
+        border-radius:17px;
+
+        margin-right:13px;
+
+        font-size:21px;
+    }
+
+    .topic-info h3{
+
+        font-size:18px;
+    }
+
+    .topic-info p{
+
+        font-size:11px;
+    }
+
+    .topic-number{
+
+        display:none;
+    }
+
+    .topic-arrow{
+
+        width:33px;
+
+        height:33px;
+
+        font-size:11px;
+    }
+
+    .experience{
+
+        padding:
+            28px
+            13px
+            70px;
+    }
+
+    .topic-main-icon{
+
+        width:54px;
+
+        height:54px;
+
+        border-radius:18px;
+
+        font-size:22px;
+    }
+
+    .topic-top h2{
+
+        font-size:27px;
+    }
+
+    .hero-tile{
+
+        padding:
+            34px
+            23px;
+
+        border-radius:29px;
+    }
+
+    .hero-tile h3{
+
+        font-size:40px;
+    }
+
+    .hero-tile p{
+
+        font-size:12.5px;
+    }
+
+    .mislead{
+
+        grid-template-columns:
+            45px
+            1fr;
+
+        gap:13px;
+
+        padding:
+            24px
+            4px;
+    }
+
+    .mislead-number{
+
+        width:43px;
+
+        height:43px;
+
+        border-radius:14px;
+    }
+
+    .mislead-content h4{
+
+        font-size:18px;
+    }
+
+    .mislead-content p{
+
+        font-size:12.5px;
+    }
+
+    .quiz-invite{
+
+        padding:
+            34px
+            20px;
+
+        border-radius:29px;
+    }
+
+    .quiz-invite h3{
+
+        font-size:27px;
+    }
+
+    .question{
+
+        padding:
+            28px
+            18px;
+
+        border-radius:27px;
+    }
+
+    .question h3{
+
+        font-size:25px;
+    }
+
+    .result-links{
+
+        flex-direction:column;
+
+        gap:15px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+
+    *,
+    *::before,
+    *::after{
+
+        animation-duration:.01ms !important;
+
+        animation-iteration-count:1 !important;
+
+        transition-duration:.01ms !important;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     MINIMAL HEADER
+========================================================= -->
+
+<header class="app-header">
+
+    <div
+        class="logo"
+        onclick="goHome()"
+    >
+        MedGuide
+    </div>
+
+    <div class="header-actions">
+
+        <button
+            class="icon-btn"
+            onclick="goBack()"
+            title="Back"
+        >
+            <i class="fa-solid fa-rotate-left"></i>
+        </button>
+
+        <button
+            class="icon-btn"
+            onclick="goForward()"
+            title="Forward"
+        >
+            <i class="fa-solid fa-rotate-right"></i>
+        </button>
+
+        <button
+            class="icon-btn"
+            onclick="goHome()"
+            title="Home"
+        >
+            <i class="fa-solid fa-house"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN PAGE
+========================================================= -->
+
+<main id="mainPage">
+
+    <section class="intro">
+
+        <div class="intro-kicker">
+
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+
+            LEARN • QUESTION • PROTECT
+
+        </div>
+
+        <h1>
+
+            What We
+            <span>Get Wrong</span>
+
+        </h1>
+
+        <p>
+
+            Some things we do when someone gets hurt
+            are meant to help — but can actually make
+            the situation worse. Let's separate the
+            myths from safer first-aid choices.
+
+        </p>
+
+    </section>
+
+
+    <section class="topic-area">
+
+        <div class="topic-heading">
+
+            <div>
+
+                <h2>
+                    Explore a situation
+                </h2>
+
+                <p>
+                    Choose one and discover what we often get wrong.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="topic-list"
+            id="topicList"
+        ></div>
+
+    </section>
+
+</main>
+
+
+<!-- =========================================================
+     TOPIC EXPERIENCE
+========================================================= -->
+
+<section
+    class="experience"
+    id="experience"
+>
+
+    <div
+        class="floating"
+        id="floating"
+    ></div>
+
+
+    <div class="experience-inner">
+
+        <div class="topic-top">
+
+            <button
+                class="topic-back"
+                onclick="closeTopic()"
+                title="Back to topics"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <div
+                class="topic-main-icon"
+                id="topicMainIcon"
+            ></div>
+
+            <div>
+
+                <h2 id="topicTitle"></h2>
+
+                <p id="topicSubtitle"></p>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-tile">
+
+            <div class="hero-label">
+                SOMETHING WE SOMETIMES GET WRONG
+            </div>
+
+            <h3 id="heroTitle"></h3>
+
+            <p id="heroDescription"></p>
+
+        </div>
+
+
+        <div
+            class="misleads"
+            id="misleads"
+        ></div>
+
+
+        <div class="quiz-invite">
+
+            <div class="quiz-symbol">
+
+                <i class="fa-solid fa-brain"></i>
+
+            </div>
+
+            <h3>
+                Ready to test yourself?
+            </h3>
+
+            <p>
+
+                You've seen the myths.
+                Now see how much you actually remember
+                with a quick 10-question challenge.
+
+            </p>
+
+            <button
+                class="start-quiz"
+                onclick="startQuiz()"
+            >
+
+                Take the quiz
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     QUIZ
+========================================================= -->
+
+<section
+    class="experience"
+    id="quizSection"
+>
+
+    <div
+        class="floating"
+        id="quizFloating"
+    ></div>
+
+
+    <div class="quiz-inner">
+
+        <div class="quiz-top">
+
+            <button
+                class="quiz-back"
+                onclick="leaveQuiz()"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+            </button>
+
+            <div
+                class="quiz-counter"
+                id="quizCounter"
+            >
+                Question 1 of 10
+            </div>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+
+        </div>
+
+
+        <div
+            class="question"
+            id="questionCard"
+        >
+
+            <h3 id="questionText"></h3>
+
+            <div
+                class="options"
+                id="options"
+            ></div>
+
+            <button
+                class="next"
+                id="next"
+                onclick="nextQuestion()"
+            >
+
+                Next
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         RESULT
+    ====================================================== -->
+
+    <div
+        class="result"
+        id="result"
+    >
+
+        <div class="trophy">
+
+            <i class="fa-solid fa-star trophy-star"></i>
+
+            <i class="fa-solid fa-star trophy-star"></i>
+
+            <i class="fa-solid fa-star trophy-star"></i>
+
+            <i class="fa-solid fa-star trophy-star"></i>
+
+            <div class="trophy-main">
+
+                <i class="fa-solid fa-trophy"></i>
+
+            </div>
+
+        </div>
+
+
+        <h2 id="resultTitle">
+            Excellent!
+        </h2>
+
+        <div
+            class="score"
+            id="score"
+        >
+            10 / 10
+        </div>
+
+        <p id="resultMessage"></p>
+
+
+        <div class="result-links">
+
+            <button
+                class="result-link"
+                onclick="restartQuiz()"
+            >
+
+                <i class="fa-solid fa-rotate-right"></i>
+
+                Try again
+
+            </button>
+
+            <button
+                class="result-link"
+                onclick="backToTopic()"
+            >
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to topic
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+
+    <strong>MedGuide</strong>
+    · Learn what to avoid. Learn what to do instead.
+
+</footer>
+
+
+<script>
+
+/* =========================================================
+   TOPIC DATA
+========================================================= */
+
+const topics = [
+
+{
+    title:"Burns",
+
+    subtitle:"Heat, hot liquids & skin injuries",
+
+    description:
+        "A burn needs cooling and protection. Some familiar home remedies can actually interfere with safer first aid.",
+
+    icon:"fa-fire",
+
+    color:"#ff405d",
+
+    soft:"#fff0f2",
+
+    second:"#ff914d",
+
+    floating:[
+        "fa-fire",
+        "fa-fire-flame-curved",
+        "fa-droplet",
+        "fa-temperature-high",
+        "fa-sun",
+        "fa-fire-flame-simple"
+    ],
+
+    misleads:[
+
+        {
+            title:"Put oil on a fresh burn.",
+
+            text:
+                "Oil may feel soothing, but it does not provide the cooling a fresh burn needs. It can also interfere with proper assessment and cleaning.",
+
+            safe:
+                "Cool the burn with cool running water."
+        },
+
+        {
+            title:"Put butter on the burn.",
+
+            text:
+                "Butter is a familiar home remedy, but it does not treat the heat injury. Greasy substances can also make proper cleaning harder.",
+
+            safe:
+                "Use cool running water instead."
+        },
+
+        {
+            title:"Put ice directly on burned skin.",
+
+            text:
+                "Ice feels like an obvious way to cool something hot, but extreme cold can further injure already damaged skin.",
+
+            safe:
+                "Use cool, not ice-cold, running water."
+        },
+
+        {
+            title:"Put toothpaste on a burn.",
+
+            text:
+                "Toothpaste is made for teeth, not injured skin. Its ingredients can irritate a burn and make later cleaning difficult.",
+
+            safe:
+                "Cool the area with running water."
+        },
+
+        {
+            title:"Break every blister.",
+
+            text:
+                "A blister can protect the damaged skin underneath. Breaking it unnecessarily can expose the area to contamination.",
+
+            safe:
+                "Leave intact blisters alone."
+        },
+
+        {
+            title:"Cover a burn with anything nearby.",
+
+            text:
+                "Dirty or fluffy materials can stick to injured skin or introduce contamination. What touches a burn matters.",
+
+            safe:
+                "Use a clean, non-stick covering when appropriate."
+        },
+
+        {
+            title:"A burn is fine because it doesn't hurt much.",
+
+            text:
+                "Pain does not always tell you how serious a burn is. Deeper burns can sometimes have reduced sensation.",
+
+            safe:
+                "Pay attention to the appearance and extent."
+        },
+
+        {
+            title:"Ignore a large or serious burn.",
+
+            text:
+                "Large, deep, electrical or chemical burns may require professional assessment even if they initially look manageable.",
+
+            safe:
+                "Seek appropriate medical care."
+        }
+
+    ],
+
+    quiz:[
+
+        [
+            "What is generally recommended for cooling a fresh minor burn?",
+            [
+                "Cooking oil",
+                "Ice directly on the skin",
+                "Cool running water",
+                "Toothpaste"
+            ],
+            2
+        ],
+
+        [
+            "Which should generally NOT be placed directly on a fresh burn?",
+            [
+                "Cool running water",
+                "Ice",
+                "A clean covering",
+                "Appropriate medical dressing"
+            ],
+            1
+        ],
+
+        [
+            "Why should unnecessary blister-breaking be avoided?",
+            [
+                "It makes the burn colder",
+                "Blisters can protect damaged skin",
+                "It always stops pain",
+                "It makes skin grow faster"
+            ],
+            1
+        ],
+
+        [
+            "Which household substance is NOT a recommended burn remedy?",
+            [
+                "Cool running water",
+                "Toothpaste",
+                "Appropriate dressing",
+                "Clean water"
+            ],
+            1
+        ],
+
+        [
+            "What should you use to cool a burn?",
+            [
+                "Very hot water",
+                "Cool running water",
+                "Ice directly",
+                "Cooking oil"
+            ],
+            1
+        ],
+
+        [
+            "A serious burn should:",
+            [
+                "Always be ignored",
+                "Be assessed appropriately",
+                "Be covered in toothpaste",
+                "Be rubbed strongly"
+            ],
+            1
+        ],
+
+        [
+            "Why can oil be a poor choice for a fresh burn?",
+            [
+                "It cools too quickly",
+                "It can interfere with cooling and assessment",
+                "It removes all pain",
+                "It instantly heals skin"
+            ],
+            1
+        ],
+
+        [
+            "Which burn may need medical attention?",
+            [
+                "A serious or extensive burn",
+                "Every tiny red mark",
+                "None",
+                "Only a sunburn"
+            ],
+            0
+        ],
+
+        [
+            "What should you avoid putting on an open burn?",
+            [
+                "Appropriate dressing",
+                "Cool running water",
+                "Random household substances",
+                "Clean covering"
+            ],
+            2
+        ],
+
+        [
+            "The safest general approach is to:",
+            [
+                "Follow appropriate first-aid guidance",
+                "Try every home remedy",
+                "Use extreme cold",
+                "Rub the burn"
+            ],
+            0
+        ]
+
+    ]
+},
+
+
+{
+    title:"Bleeding",
+
+    subtitle:"Cuts, wounds & blood loss",
+
+    description:
+        "When bleeding happens, the goal is to control it safely without creating another problem.",
+
+    icon:"fa-droplet",
+
+    color:"#ff3864",
+
+    soft:"#fff0f4",
+
+    second:"#ff6b81",
+
+    floating:[
+        "fa-droplet",
+        "fa-heart-pulse",
+        "fa-kit-medical",
+        "fa-hand",
+        "fa-bandage",
+        "fa-droplet"
+    ],
+
+    misleads:[
+
+        {
+            title:"Keep lifting the dressing to check the wound.",
+
+            text:
+                "Repeatedly removing the material can disturb a clot that is beginning to form.",
+
+            safe:
+                "Keep firm direct pressure on the wound."
+        },
+
+        {
+            title:"Put random powder into a wound.",
+
+            text:
+                "Household powders are not a substitute for clean wound care and can contaminate an open injury.",
+
+            safe:
+                "Use appropriate clean wound care."
+        },
+
+        {
+            title:"Rub a bleeding wound aggressively.",
+
+            text:
+                "Rubbing can disturb the injury and may increase tissue damage instead of helping control bleeding.",
+
+            safe:
+                "Apply firm, direct pressure."
+        },
+
+        {
+            title:"Ignore bleeding because the cut looks small.",
+
+            text:
+                "The appearance of a wound does not always tell you how serious it is.",
+
+            safe:
+                "Control the bleeding and assess the injury."
+        },
+
+        {
+            title:"Pour unknown substances into an open wound.",
+
+            text:
+                "Unclean substances can introduce contamination and irritate injured tissue.",
+
+            safe:
+                "Use clean water for appropriate minor wound cleaning."
+        },
+
+        {
+            title:"Pull out an object deeply stuck in a wound.",
+
+            text:
+                "Removing a deeply embedded object can sometimes increase bleeding or damage.",
+
+            safe:
+                "Seek appropriate medical assistance."
+        },
+
+        {
+            title:"Use dirty cloth because any cloth is good enough.",
+
+            text:
+                "Dirty material can introduce bacteria into an open wound.",
+
+            safe:
+                "Use the cleanest appropriate material available."
+        }
+
+    ],
+
+    quiz:[
+
+        [
+            "What is an important first step for significant external bleeding?",
+            [
+                "Direct pressure",
+                "Rubbing the wound",
+                "Adding dirt",
+                "Ignoring it"
+            ],
+            0
+        ],
+
+        [
+            "Why should you avoid repeatedly removing a dressing?",
+            [
+                "It makes it colder",
+                "It may disturb the developing clot",
+                "It makes the dressing prettier",
+                "It increases oxygen"
+            ],
+            1
+        ],
+
+        [
+            "What should you use when possible to cover a bleeding wound?",
+            [
+                "Dirty clothing",
+                "A clean dressing",
+                "Soil",
+                "Random powder"
+            ],
+            1
+        ],
+
+        [
+            "What can rubbing a wound do?",
+            [
+                "Always heal it",
+                "Disturb the injury",
+                "Stop all bleeding instantly",
+                "Sterilize it"
+            ],
+            1
+        ],
+
+        [
+            "A deeply embedded object should generally be:",
+            [
+                "Pulled out immediately",
+                "Ignored forever",
+                "Handled with appropriate medical guidance",
+                "Pushed deeper"
+            ],
+            2
+        ],
+
+        [
+            "For severe uncontrolled bleeding you should:",
+            [
+                "Seek urgent medical help",
+                "Wait several hours",
+                "Rub the wound",
+                "Put powder into it"
+            ],
+            0
+        ],
+
+        [
+            "Which is most appropriate for minor wound cleaning?",
+            [
+                "Dirty water",
+                "Clean running water",
+                "Soil",
+                "Oil"
+            ],
+            1
+        ],
+
+        [
+            "A bleeding wound should be:",
+            [
+                "Ignored",
+                "Appropriately assessed and cared for",
+                "Covered in random chemicals",
+                "Scratched"
+            ],
+            1
+        ],
+
+        [
+            "What is a major purpose of direct pressure?",
+            [
+                "To control bleeding",
+                "To increase bleeding",
+                "To cool the skin",
+                "To remove bones"
+            ],
+            0
+        ],
+
+        [
+            "If bleeding remains severe despite first aid, you should:",
+            [
+                "Keep experimenting",
+                "Seek urgent medical assistance",
+                "Walk away",
+                "Put powder into it"
+            ],
+            1
+        ]
+
+    ]
+},
+
+
+{
+    title:"Falls & Fractures",
+
+    subtitle:"Falls, suspected fractures & serious injuries",
+
+    description:
+        "Helping someone after a fall does not always mean moving them immediately.",
+
+    icon:"fa-person-falling",
+
+    color:"#8d5cff",
+
+    soft:"#f3efff",
+
+    second:"#c36bff",
+
+    floating:[
+        "fa-person-falling",
+        "fa-bone",
+        "fa-person",
+        "fa-triangle-exclamation",
+        "fa-kit-medical",
+        "fa-bone"
+    ],
+
+    misleads:[
+
+        {
+            title:"Make someone stand immediately after a serious fall.",
+
+            text:
+                "A person may have an injury that is not obvious. Unnecessary movement can worsen some injuries.",
+
+            safe:
+                "Keep them still when a serious injury is suspected."
+        },
+
+        {
+            title:"Straighten a visibly deformed limb yourself.",
+
+            text:
+                "Forcing a limb back into position can cause additional damage to tissues, nerves or blood vessels.",
+
+            safe:
+                "Keep the injured area still and seek medical care."
+        },
+
+        {
+            title:"Massage a painful fracture.",
+
+            text:
+                "Pressure and movement can aggravate an injured area when a fracture is possible.",
+
+            safe:
+                "Avoid unnecessary movement."
+        },
+
+        {
+            title:"Tell someone to walk it off.",
+
+            text:
+                "Being able to move does not prove an injury is minor.",
+
+            safe:
+                "Assess the situation and seek help when needed."
+        },
+
+        {
+            title:"Ignore severe neck or back pain after a fall.",
+
+            text:
+                "Neck or back pain after significant trauma can be a warning sign of a serious injury.",
+
+            safe:
+                "Seek appropriate medical assistance."
+        },
+
+        {
+            title:"Force someone to sit up after they hit their head.",
+
+            text:
+                "After a significant injury, unnecessary movement may not be appropriate.",
+
+            safe:
+                "Keep them still and get appropriate help."
+        },
+
+        {
+            title:"Assume there is no fracture because swelling is small.",
+
+            text:
+                "Not every fracture causes dramatic swelling immediately.",
+
+            safe:
+                "Get the injury assessed when a fracture is suspected."
+        }
+
+    ],
+
+    quiz:[
+
+        [
+            "What should you do if a serious spinal injury is suspected?",
+            [
+                "Make the person walk",
+                "Keep them still and seek help",
+                "Massage their back",
+                "Stretch their neck"
+            ],
+            1
+        ],
+
+        [
+            "Should you force a deformed limb straight?",
+            [
+                "Yes",
+                "Only if it hurts",
+                "No",
+                "Always"
+            ],
+            2
+        ],
+
+        [
+            "Why avoid unnecessary movement after serious trauma?",
+            [
+                "It can worsen some injuries",
+                "It makes people hungry",
+                "It always causes fever",
+                "It improves fractures"
+            ],
+            0
+        ],
+
+        [
+            "Does the ability to walk always mean there is no serious injury?",
+            [
+                "Yes",
+                "No",
+                "Only at night",
+                "Always"
+            ],
+            1
+        ],
+
+        [
+            "What may require medical assessment after a fall?",
+            [
+                "Suspected fracture",
+                "Serious head injury",
+                "Severe neck pain",
+                "All of these"
+            ],
+            3
+        ],
+
+        [
+            "What should you avoid doing to a suspected fracture?",
+            [
+                "Keeping it still",
+                "Seeking medical care",
+                "Forcing it into position",
+                "Supporting it appropriately"
+            ],
+            2
+        ],
+
+        [
+            "Severe neck pain after a significant fall can be:",
+            [
+                "Important",
+                "Always harmless",
+                "A reason to run",
+                "A reason to massage"
+            ],
+            0
+        ],
+
+        [
+            "What should be prioritized after a serious fall?",
+            [
+                "Safety and appropriate assessment",
+                "Immediate running",
+                "Massage",
+                "Ignoring symptoms"
+            ],
+            0
+        ],
+
+        [
+            "Can some injuries become more obvious later?",
+            [
+                "Yes",
+                "No",
+                "Never",
+                "Only in children"
+            ],
+            0
+        ],
+
+        [
+            "If you suspect a serious injury, you should:",
+            [
+                "Seek appropriate medical help",
+                "Experiment with treatments",
+                "Force movement",
+                "Ignore it"
+            ],
+            0
+        ]
+
+    ]
+},
+
+
+{
+    title:"Chemical Injuries",
+
+    subtitle:"Acids, chemicals, skin & eye exposure",
+
+    description:
+        "When a chemical reaches the body, adding another chemical is usually not the answer.",
+
+    icon:"fa-flask",
+
+    color:"#168cff",
+
+    soft:"#eaf6ff",
+
+    second:"#25c9df",
+
+    floating:[
+        "fa-flask",
+        "fa-vial",
+        "fa-droplet",
+        "fa-eye",
+        "fa-triangle-exclamation",
+        "fa-flask-vial"
+    ],
+
+    misleads:[
+
+        {
+            title:"Neutralize an acid with another chemical.",
+
+            text:
+                "It may sound logical to cancel one chemical with another, but the reaction itself can generate heat or create another hazard.",
+
+            safe:
+                "Follow appropriate chemical-exposure first aid."
+        },
+
+        {
+            title:"Rub a chemical off the skin.",
+
+            text:
+                "Rubbing can spread the chemical across a larger area and increase contact with the skin.",
+
+            safe:
+                "Remove contamination safely and flush as appropriate."
+        },
+
+        {
+            title:"Wait for pain before rinsing.",
+
+            text:
+                "Some chemicals can cause serious injury before discomfort becomes obvious.",
+
+            safe:
+                "Act promptly after significant exposure."
+        },
+
+        {
+            title:"Put oil on chemically damaged skin.",
+
+            text:
+                "Oil does not remove the chemical and can interfere with proper cleaning.",
+
+            safe:
+                "Use appropriate water flushing when recommended."
+        },
+
+        {
+            title:"Ignore chemical splashes to the eye.",
+
+            text:
+                "The eye is particularly sensitive to chemical exposure and delays can matter.",
+
+            safe:
+                "Begin appropriate eye flushing promptly."
+        },
+
+        {
+            title:"Use another household product to clean the chemical.",
+
+            text:
+                "Mixing products can create dangerous reactions or additional exposure.",
+
+            safe:
+                "Do not experiment with chemical mixtures."
+        },
+
+        {
+            title:"Assume a small-looking exposure is harmless.",
+
+            text:
+                "The danger depends on the substance, concentration, location and exposure time.",
+
+            safe:
+                "Seek appropriate medical advice for significant exposure."
+        }
+
+    ],
+
+    quiz:[
+
+        [
+            "What is generally important after chemical exposure to skin?",
+            [
+                "Rub hard",
+                "Add another chemical",
+                "Flush appropriately with water",
+                "Apply oil"
+            ],
+            2
+        ],
+
+        [
+            "Why should you avoid mixing chemicals to neutralize them?",
+            [
+                "The reaction may create more danger",
+                "It always cools the skin",
+                "It makes water disappear",
+                "It removes all risk"
+            ],
+            0
+        ],
+
+        [
+            "What should you do after a chemical splash to the eye?",
+            [
+                "Ignore it",
+                "Flush appropriately and seek help",
+                "Rub the eye",
+                "Add another chemical"
+            ],
+            1
+        ],
+
+        [
+            "Can chemicals cause injury before severe pain appears?",
+            [
+                "Yes",
+                "No",
+                "Never",
+                "Only outdoors"
+            ],
+            0
+        ],
+
+        [
+            "Should you rub chemical contamination into the skin?",
+            [
+                "Yes",
+                "No",
+                "Always",
+                "Only with oil"
+            ],
+            1
+        ],
+
+        [
+            "What can oil do to chemical contamination?",
+            [
+                "Remove every chemical",
+                "Interfere with proper cleaning",
+                "Neutralize every acid",
+                "Make it harmless"
+            ],
+            1
+        ],
+
+        [
+            "Chemical exposure should be treated according to:",
+            [
+                "Random advice",
+                "The specific exposure and appropriate first-aid guidance",
+                "Social media comments",
+                "Guesswork"
+            ],
+            1
+        ],
+
+        [
+            "Why can household chemical mixing be dangerous?",
+            [
+                "It can create harmful reactions",
+                "It always creates medicine",
+                "It removes all chemicals",
+                "It is always safe"
+            ],
+            0
+        ],
+
+        [
+            "Significant chemical exposure may require:",
+            [
+                "Medical advice",
+                "Ignoring it",
+                "Massage",
+                "Oil"
+            ],
+            0
+        ],
+
+        [
+            "The safest approach to an unknown chemical exposure is to:",
+            [
+                "Experiment",
+                "Seek appropriate guidance",
+                "Add another chemical",
+                "Wait for severe pain"
+            ],
+            1
+        ]
+
+    ]
+},
+
+
+{
+    title:"Bites & Stings",
+
+    subtitle:"Insects, animals & allergic reactions",
+
+    description:
+        "Not every bite or sting needs the same response. Knowing the warning signs matters.",
+
+    icon:"fa-bug",
+
+    color:"#13b98b",
+
+    soft:"#e9fff7",
+
+    second:"#7fdc42",
+
+    floating:[
+        "fa-bug",
+        "fa-spider",
+        "fa-leaf",
+        "fa-shield-heart",
+        "fa-triangle-exclamation",
+        "fa-mosquito"
+    ],
+
+    misleads:[
+
+        {
+            title:"Put any household substance on a bite.",
+
+            text:
+                "Unverified substances may irritate broken skin and do not necessarily treat the cause of the reaction.",
+
+            safe:
+                "Use appropriate first aid for the particular bite or sting."
+        },
+
+        {
+            title:"Scratch a bite aggressively.",
+
+            text:
+                "Scratching can damage the skin and make infection more likely.",
+
+            safe:
+                "Avoid unnecessary scratching."
+        },
+
+        {
+            title:"Ignore swelling around the face or throat.",
+
+            text:
+                "Swelling involving the face, lips, tongue or throat can be a sign of a serious allergic reaction.",
+
+            safe:
+                "Seek emergency help for severe allergic symptoms."
+        },
+
+        {
+            title:"Wait for breathing problems to become severe.",
+
+            text:
+                "Breathing difficulty after a bite or sting can develop into a medical emergency.",
+
+            safe:
+                "Get urgent help when serious breathing difficulty occurs."
+        },
+
+        {
+            title:"Assume every bite is harmless.",
+
+            text:
+                "The risk varies with the animal or insect, the person's reaction and the location of the bite.",
+
+            safe:
+                "Monitor symptoms and seek help when concerning signs appear."
+        },
+
+        {
+            title:"Cut open the bite.",
+
+            text:
+                "Cutting the skin can create another wound and introduce infection.",
+
+            safe:
+                "Do not cut the affected area."
+        },
+
+        {
+            title:"Try every traditional remedy at once.",
+
+            text:
+                "Combining several unknown substances can irritate the skin and make reactions harder to understand.",
+
+            safe:
+                "Use evidence-based first aid."
+        }
+
+    ],
+
+    quiz:[
+
+        [
+            "Which symptom after a sting can indicate an emergency?",
+            [
+                "Severe breathing difficulty",
+                "A tiny mark",
+                "Brief mild itching",
+                "A small temporary bump"
+            ],
+            0
+        ],
+
+        [
+            "What should you avoid doing to a bite?",
+            [
+                "Monitoring it",
+                "Scratching aggressively",
+                "Seeking help when needed",
+                "Keeping it clean"
+            ],
+            1
+        ],
+
+        [
+            "Swelling of the tongue or throat may indicate:",
+            [
+                "A serious allergic reaction",
+                "Normal digestion",
+                "A broken bone",
+                "Dehydration only"
+            ],
+            0
+        ],
+
+        [
+            "Should you cut open a bite?",
+            [
+                "Yes",
+                "No",
+                "Always",
+                "Only with a knife"
+            ],
+            1
+        ],
+
+        [
+            "Does every bite have the same treatment?",
+            [
+                "Yes",
+                "No",
+                "Always",
+                "Only in summer"
+            ],
+            1
+        ],
+
+        [
+            "What can scratching do?",
+            [
+                "Damage the skin",
+                "Guarantee healing",
+                "Remove all venom",
+                "Prevent infection"
+            ],
+            0
+        ],
+
+        [
+            "Severe breathing difficulty requires:",
+            [
+                "Urgent help",
+                "Waiting",
+                "Exercise",
+                "Massage"
+            ],
+            0
+        ],
+
+        [
+            "Unknown household substances may:",
+            [
+                "Irritate skin",
+                "Always cure bites",
+                "Remove every toxin",
+                "Guarantee safety"
+            ],
+            0
+        ],
+
+        [
+            "A bite should be monitored for:",
+            [
+                "Concerning symptoms",
+                "Nothing",
+                "Only color",
+                "Only pain"
+            ],
+            0
+        ],
+
+        [
+            "The safest approach is to:",
+            [
+                "Use appropriate first aid and seek help when needed",
+                "Try every remedy",
+                "Cut the wound",
+                "Ignore breathing problems"
+            ],
+            0
+        ]
+
+    ]
+}
+
+];
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let currentTopic = null;
+
+let topicIndex = 0;
+
+let quizIndex = 0;
+
+let score = 0;
+
+let selected = null;
+
+
+/* =========================================================
+   CREATE TOPICS
+========================================================= */
+
+const topicList =
+    document.getElementById("topicList");
+
+topics.forEach((topic,index)=>{
+
+    const item =
+        document.createElement("article");
+
+    item.className = "topic";
+
+    item.style.setProperty(
+        "--topic-color",
+        topic.color
+    );
+
+    item.style.setProperty(
+        "--topic-soft",
+        topic.soft
+    );
+
+    item.innerHTML = `
+
+        <div class="topic-icon">
+
+            <i class="fa-solid ${topic.icon}"></i>
+
+        </div>
+
+        <div class="topic-info">
+
+            <h3>
+                ${topic.title}
+            </h3>
+
+            <p>
+                ${topic.subtitle}
+            </p>
+
+        </div>
+
+        <div class="topic-number">
+            ${String(index + 1).padStart(2,"0")}
+        </div>
+
+        <div class="topic-arrow">
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </div>
+
+    `;
+
+    item.onclick =
+        () => openTopic(index);
+
+    topicList.appendChild(item);
+
+});
+
+
+/* =========================================================
+   OPEN TOPIC
+========================================================= */
+
+function openTopic(index){
+
+    topicIndex = index;
+
+    currentTopic =
+        topics[index];
+
+    applyTheme(currentTopic);
+
+    document
+        .getElementById("mainPage")
+        .style.display = "none";
+
+    document
+        .querySelector(".footer")
+        .style.display = "none";
+
+    document
+        .getElementById("experience")
+        .classList.add("active");
+
+    document
+        .getElementById("quizSection")
+        .classList.remove("active");
+
+    document
+        .getElementById("topicMainIcon")
+        .innerHTML =
+        `<i class="fa-solid ${currentTopic.icon}"></i>`;
+
+    document
+        .getElementById("topicTitle")
+        .textContent =
+        currentTopic.title;
+
+    document
+        .getElementById("topicSubtitle")
+        .textContent =
+        currentTopic.subtitle;
+
+    document
+        .getElementById("heroTitle")
+        .textContent =
+        currentTopic.title;
+
+    document
+        .getElementById("heroDescription")
+        .textContent =
+        currentTopic.description;
+
+    renderFloating(
+        "floating",
+        currentTopic
+    );
+
+    renderMisleads();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   APPLY THEME
+========================================================= */
+
+function applyTheme(topic){
+
+    document.documentElement.style.setProperty(
+        "--theme",
+        topic.color
+    );
+
+    document.documentElement.style.setProperty(
+        "--theme-soft",
+        topic.soft
+    );
+
+    document.documentElement.style.setProperty(
+        "--theme2",
+        topic.second
+    );
+}
+
+
+/* =========================================================
+   FLOATING ICONS
+========================================================= */
+
+function renderFloating(id,topic){
+
+    const container =
+        document.getElementById(id);
+
+    container.innerHTML = "";
+
+    topic.floating.forEach(
+        (icon,index)=>{
+
+            const element =
+                document.createElement("i");
+
+            element.className =
+                `fa-solid ${icon}`;
+
+            element.style.setProperty(
+                "--speed",
+                `${3 + index * .5}s`
+            );
+
+            element.style.animationDelay =
+                `${index * -.6}s`;
+
+            container.appendChild(element);
+
+        }
+    );
+}
+
+
+/* =========================================================
+   MISLEADS
+========================================================= */
+
+function renderMisleads(){
+
+    const container =
+        document.getElementById("misleads");
+
+    container.innerHTML = "";
+
+    currentTopic.misleads.forEach(
+        (item,index)=>{
+
+            const element =
+                document.createElement("article");
+
+            element.className =
+                "mislead";
+
+            element.style.setProperty(
+                "--i",
+                index
+            );
+
+            element.innerHTML = `
+
+                <div class="mislead-number">
+                    ${String(index + 1).padStart(2,"0")}
+                </div>
+
+                <div class="mislead-content">
+
+                    <h4>
+                        ${item.title}
+                    </h4>
+
+                    <p>
+                        ${item.text}
+                    </p>
+
+                    <div class="safe-line">
+
+                        <i class="fa-solid fa-check"></i>
+
+                        ${item.safe}
+
+                    </div>
+
+                </div>
+
+            `;
+
+            container.appendChild(element);
+
+        }
+    );
+}
+
+
+/* =========================================================
+   CLOSE TOPIC
+========================================================= */
+
+function closeTopic(){
+
+    document
+        .getElementById("experience")
+        .classList.remove("active");
+
+    document
+        .getElementById("mainPage")
+        .style.display = "block";
+
+    document
+        .querySelector(".footer")
+        .style.display = "block";
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   START QUIZ
+========================================================= */
+
+function startQuiz(){
+
+    quizIndex = 0;
+
+    score = 0;
+
+    selected = null;
+
+    document
+        .getElementById("experience")
+        .classList.remove("active");
+
+    document
+        .getElementById("quizSection")
+        .classList.add("active");
+
+    document
+        .getElementById("result")
+        .classList.remove("active");
+
+    renderFloating(
+        "quizFloating",
+        currentTopic
+    );
+
+    renderQuestion();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   RENDER QUESTION
+========================================================= */
+
+function renderQuestion(){
+
+    const question =
+        currentTopic.quiz[quizIndex];
+
+    selected = null;
+
+    document
+        .getElementById("quizCounter")
+        .textContent =
+        `Question ${quizIndex + 1} of ${currentTopic.quiz.length}`;
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+        `${((quizIndex + 1) / currentTopic.quiz.length) * 100}%`;
+
+    document
+        .getElementById("questionText")
+        .textContent =
+        question[0];
+
+    const options =
+        document.getElementById("options");
+
+    options.innerHTML = "";
+
+    const letters =
+        ["A","B","C","D"];
+
+    question[1].forEach(
+        (answer,index)=>{
+
+            const option =
+                document.createElement("button");
+
+            option.className =
+                "option";
+
+            option.innerHTML = `
+
+                <span class="option-letter">
+                    ${letters[index]}
+                </span>
+
+                <span>
+                    ${answer}
+                </span>
+
+            `;
+
+            option.onclick =
+                ()=>selectOption(index);
+
+            options.appendChild(option);
+
+        }
+    );
+
+    const next =
+        document.getElementById("next");
+
+    next.classList.remove("ready");
+
+    next.innerHTML =
+        quizIndex === currentTopic.quiz.length - 1
+
+        ? `Finish <i class="fa-solid fa-flag-checkered"></i>`
+
+        : `Next <i class="fa-solid fa-arrow-right"></i>`;
+
+
+    const card =
+        document.getElementById("questionCard");
+
+    card.style.animation = "none";
+
+    void card.offsetWidth;
+
+    card.style.animation =
+        "questionIn .45s ease both";
+}
+
+
+/* =========================================================
+   SELECT
+========================================================= */
+
+function selectOption(index){
+
+    selected = index;
+
+    const options =
+        document.querySelectorAll(".option");
+
+    options.forEach(
+        (option,i)=>{
+
+            option.classList.toggle(
+                "selected",
+                i === index
+            );
+
+        }
+    );
+
+    document
+        .getElementById("next")
+        .classList.add("ready");
+}
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+function nextQuestion(){
+
+    if(selected === null){
+        return;
+    }
+
+    const correct =
+        currentTopic.quiz[quizIndex][2];
+
+    if(selected === correct){
+        score++;
+    }
+
+    if(
+        quizIndex <
+        currentTopic.quiz.length - 1
+    ){
+
+        quizIndex++;
+
+        renderQuestion();
+
+    }else{
+
+        showResult();
+
+    }
+}
+
+
+/* =========================================================
+   RESULT
+========================================================= */
+
+function showResult(){
+
+    document
+        .querySelector(".quiz-inner")
+        .style.display = "none";
+
+    document
+        .getElementById("result")
+        .classList.add("active");
+
+    const total =
+        currentTopic.quiz.length;
+
+    document
+        .getElementById("score")
+        .textContent =
+        `${score} / ${total}`;
+
+    const percentage =
+        score / total * 100;
+
+    let title;
+    let message;
+
+    if(percentage === 100){
+
+        title =
+            "Absolutely Brilliant!";
+
+        message =
+            "Perfect score! ✨ You caught every tricky point. You really understood the important safety ideas.";
+
+    }else if(percentage >= 80){
+
+        title =
+            "Excellent!";
+
+        message =
+            "Amazing work! 🌟 You understood the key ideas really well. You're getting seriously good at spotting these myths.";
+
+    }else if(percentage >= 60){
+
+        title =
+            "Great Job!";
+
+        message =
+            "Well done! 💚 You have a strong understanding. Review the topic once more and see if you can beat your score.";
+
+    }else if(percentage >= 40){
+
+        title =
+            "Keep Going!";
+
+        message =
+            "You're learning! 🧠 Take another look through the topic and try again. Every mistake is another thing you've learned.";
+
+    }else{
+
+        title =
+            "Let's Learn!";
+
+        message =
+            "No worries! 🌱 That's exactly what this quiz is for. Explore the topic again and give yourself another shot.";
+
+    }
+
+    document
+        .getElementById("resultTitle")
+        .textContent =
+        title;
+
+    document
+        .getElementById("resultMessage")
+        .textContent =
+        message;
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   RESTART
+========================================================= */
+
+function restartQuiz(){
+
+    quizIndex = 0;
+
+    score = 0;
+
+    selected = null;
+
+    document
+        .getElementById("result")
+        .classList.remove("active");
+
+    document
+        .querySelector(".quiz-inner")
+        .style.display = "block";
+
+    renderQuestion();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   LEAVE QUIZ
+========================================================= */
+
+function leaveQuiz(){
+
+    document
+        .getElementById("quizSection")
+        .classList.remove("active");
+
+    document
+        .getElementById("experience")
+        .classList.add("active");
+
+    document
+        .querySelector(".quiz-inner")
+        .style.display = "block";
+
+    document
+        .getElementById("result")
+        .classList.remove("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   RESULT → TOPIC
+========================================================= */
+
+function backToTopic(){
+
+    document
+        .getElementById("quizSection")
+        .classList.remove("active");
+
+    document
+        .getElementById("experience")
+        .classList.add("active");
+
+    document
+        .querySelector(".quiz-inner")
+        .style.display = "block";
+
+    document
+        .getElementById("result")
+        .classList.remove("active");
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+function goBack(){
+
+    window.history.back();
+
+}
+
+function goForward(){
+
+    window.history.forward();
+
+}
+
+function goHome(){
+
+    window.location.href =
+        "index.html";
+
+}
+
+
+/* =========================================================
+   KEYBOARD
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(
+            event.altKey &&
+            event.key === "ArrowLeft"
+        ){
+            goBack();
+        }
+
+        if(
+            event.altKey &&
+            event.key === "ArrowRight"
+        ){
+            goForward();
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+```

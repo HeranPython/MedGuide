@@ -1,0 +1,1867 @@
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>MedGuide</title>
+
+
+<!-- Font Awesome Icons -->
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #123d31;
+    overflow-x: hidden;
+    background:
+        radial-gradient(
+            circle at 8% 12%,
+            rgba(232,93,106,0.10),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 92% 18%,
+            rgba(59,130,196,0.10),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 15% 75%,
+            rgba(139,111,199,0.08),
+            transparent 24%
+        ),
+        radial-gradient(
+            circle at 88% 72%,
+            rgba(227,163,56,0.10),
+            transparent 25%
+        ),
+        #f4faf7;
+}
+
+
+/* =====================================================
+   DECORATIVE CIRCLES
+===================================================== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.45;
+}
+
+body::before {
+    top: 130px;
+    left: -260px;
+    border:
+        2px solid
+        rgba(38,132,104,0.13);
+}
+
+body::after {
+    right: -260px;
+    bottom: 100px;
+    border:
+        2px solid
+        rgba(38,132,104,0.13);
+}
+
+
+/* =====================================================
+   NAVIGATION BAR
+===================================================== */
+
+.navbar {
+    height: 88px;
+    width: 100%;
+
+    background:
+        linear-gradient(
+            105deg,
+            #5bb395 0%,
+            #43977c 25%,
+            #34866d 45%,
+            #246b57 70%,
+            #194d3e 100%
+        );
+
+    display: flex;
+    align-items: center;
+
+    padding:
+        0 22px;
+
+    position: relative;
+
+    box-shadow:
+        0 8px 28px
+        rgba(25,77,61,0.20);
+
+    z-index: 10;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+    width: 115px;
+    height: 115px;
+
+    object-fit: contain;
+
+    margin-left: -14px;
+
+    flex-shrink: 0;
+
+    filter:
+        drop-shadow(
+            0 4px 8px
+            rgba(0,0,0,0.18)
+        );
+
+    transition:
+        0.3s ease;
+}
+
+.logo:hover {
+    transform:
+        scale(1.05);
+}
+
+
+/* =====================================================
+   MEDGUIDE — PERFECT CENTER
+===================================================== */
+
+.nav-title {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    color: white;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 40px;
+
+    font-weight: 900;
+
+    letter-spacing: 2.5px;
+
+    white-space: nowrap;
+
+    text-shadow:
+        0 3px 12px
+        rgba(0,0,0,0.18);
+}
+
+
+/* =====================================================
+   RIGHT NAVIGATION
+===================================================== */
+
+.nav-right {
+    margin-left: auto;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   BACK + FORWARD
+===================================================== */
+
+.nav-action {
+    width: 43px;
+    height: 43px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.14);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    transition:
+        0.25s;
+}
+
+
+/* BACK */
+
+.nav-action.undo {
+    color: #ffd166;
+}
+
+
+/* FORWARD */
+
+.nav-action.redo {
+    color: #70e1bd;
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+.home {
+    width: 43px;
+    height: 43px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: white;
+
+    color: #e65d68;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    font-size: 18px;
+
+    box-shadow:
+        0 4px 12px
+        rgba(0,0,0,0.12);
+
+    transition:
+        0.25s;
+}
+
+
+/* =====================================================
+   NAV HOVER
+===================================================== */
+
+.nav-action:hover {
+    background: white;
+
+    transform:
+        translateY(-2px)
+        scale(1.08);
+}
+
+.home:hover {
+    background: #fff3f3;
+
+    transform:
+        translateY(-2px)
+        scale(1.08);
+}
+
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.welcome {
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding:
+        95px 60px 75px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   WELCOME TITLE
+===================================================== */
+
+.welcome h1 {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(52px, 7vw, 86px);
+
+    line-height: 1.05;
+
+    font-weight: 900;
+
+    color: #123e32;
+
+    letter-spacing: -3px;
+
+    margin:
+        0 auto 22px;
+}
+
+.welcome h1 span {
+    position: relative;
+
+    font-style: italic;
+
+    background:
+        linear-gradient(
+            90deg,
+            #168566,
+            #27a982,
+            #e5a83b
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+/* =====================================================
+   WELCOME UNDERLINE
+===================================================== */
+
+.welcome h1 span::after {
+    content: "";
+
+    position: absolute;
+
+    height: 5px;
+
+    width: 65%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #20a47d,
+            #58c8a4,
+            #e5a83b
+        );
+
+    border-radius: 20px;
+
+    bottom: -10px;
+
+    left: 18%;
+}
+
+
+/* =====================================================
+   WELCOME MESSAGE
+===================================================== */
+
+.welcome-message {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(21px, 2.6vw, 29px);
+
+    line-height: 1.6;
+
+    font-weight: 800;
+
+    max-width: 800px;
+
+    margin:
+        0 auto 70px;
+
+    color: #245b4b;
+
+    letter-spacing: 0.3px;
+}
+
+
+/* =====================================================
+   FIVE MAIN SECTIONS
+===================================================== */
+
+.menu {
+    width: 720px;
+
+    max-width: 100%;
+
+    margin-left: 0;
+
+    margin-right: auto;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   MENU ITEMS
+===================================================== */
+
+.menu-item {
+    position: relative;
+
+    padding:
+        25px 30px 24px 28px;
+
+    margin-bottom: 18px;
+
+    border-left:
+        6px solid #2b8a6e;
+
+    background:
+        rgba(255,255,255,0.82);
+
+    border-radius:
+        0 22px 22px 0;
+
+    box-shadow:
+        0 8px 25px
+        rgba(24,77,60,0.08);
+
+    transition:
+        transform 0.3s,
+        box-shadow 0.3s,
+        background 0.3s;
+}
+
+
+/* =====================================================
+   FIVE DIFFERENT COLORS
+===================================================== */
+
+.menu-item:nth-child(1) {
+    border-left-color: #e85d6a;
+}
+
+.menu-item:nth-child(2) {
+    border-left-color: #3b82c4;
+}
+
+.menu-item:nth-child(3) {
+    border-left-color: #e3a338;
+}
+
+.menu-item:nth-child(4) {
+    border-left-color: #8b6fc7;
+}
+
+.menu-item:nth-child(5) {
+    border-left-color: #29a77d;
+}
+
+
+/* =====================================================
+   MENU HOVER
+===================================================== */
+
+.menu-item:hover {
+    transform:
+        translateX(12px);
+
+    background: white;
+
+    box-shadow:
+        0 15px 38px
+        rgba(24,77,60,0.14);
+}
+
+
+/* =====================================================
+   MENU TEXT
+===================================================== */
+
+.menu-button {
+    border: none;
+
+    background: transparent;
+
+    padding: 0;
+
+    color: #103d30;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 34px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    text-align: left;
+
+    transition:
+        0.3s;
+}
+
+
+/* =====================================================
+   HOVER COLORS
+===================================================== */
+
+.menu-item:nth-child(1) .menu-button:hover {
+    color: #d94f5d;
+}
+
+.menu-item:nth-child(2) .menu-button:hover {
+    color: #3278b5;
+}
+
+.menu-item:nth-child(3) .menu-button:hover {
+    color: #c48b24;
+}
+
+.menu-item:nth-child(4) .menu-button:hover {
+    color: #795db5;
+}
+
+.menu-item:nth-child(5) .menu-button:hover {
+    color: #218768;
+}
+
+
+/* =====================================================
+   ARROW
+===================================================== */
+
+.menu-button::after {
+    content: " →";
+
+    color: #e29a42;
+
+    opacity: 0;
+
+    margin-left: 8px;
+
+    transition:
+        0.3s;
+}
+
+.menu-item:hover .menu-button::after {
+    opacity: 1;
+}
+
+
+/* =====================================================
+   MENU DESCRIPTION
+===================================================== */
+
+.menu-hook {
+    margin-top: 7px;
+
+    color: #526f65;
+
+    font-family:
+        Arial,
+        sans-serif;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   NUMBERS
+===================================================== */
+
+.menu-item::before {
+    position: absolute;
+
+    right: 25px;
+
+    top: 24px;
+
+    font-size: 14px;
+
+    font-weight: 900;
+
+    color: #8ab8a8;
+}
+
+.menu-item:nth-child(1)::before {
+    content: "01";
+}
+
+.menu-item:nth-child(2)::before {
+    content: "02";
+}
+
+.menu-item:nth-child(3)::before {
+    content: "03";
+}
+
+.menu-item:nth-child(4)::before {
+    content: "04";
+}
+
+.menu-item:nth-child(5)::before {
+    content: "05";
+}
+
+
+/* =====================================================
+   MEDICAL VISUALS
+===================================================== */
+
+.medical-visuals {
+    max-width: 1400px;
+
+    margin:
+        35px auto 0;
+
+    padding:
+        40px 35px 100px;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   VISUAL TITLE
+===================================================== */
+
+.visual-title {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    color: #1d624e;
+
+    font-size: 15px;
+
+    font-weight: 900;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 25px;
+
+    text-align: left;
+}
+
+
+/* =====================================================
+   ONE ROW
+===================================================== */
+
+.visual-grid {
+    display: flex;
+
+    gap: 18px;
+
+    width: max-content;
+}
+
+
+/* =====================================================
+   VISUAL CARDS
+===================================================== */
+
+.visual-card {
+    width: 190px;
+
+    height: 300px;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 28px;
+
+    background: #d9eee6;
+
+    box-shadow:
+        0 15px 35px
+        rgba(22,72,56,0.15);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+
+/* =====================================================
+   IMAGES
+===================================================== */
+
+.visual-card img {
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    transition:
+        transform 0.6s ease;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.visual-card:hover {
+    transform:
+        translateY(-10px);
+
+    box-shadow:
+        0 22px 45px
+        rgba(22,72,56,0.22);
+}
+
+.visual-card:hover img {
+    transform:
+        scale(1.1);
+}
+
+
+/* =====================================================
+   IMAGE DARK GRADIENT
+===================================================== */
+
+.visual-card::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            transparent 35%,
+            rgba(5,35,27,0.85)
+        );
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   IMAGE LABEL
+===================================================== */
+
+.visual-label {
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 18px;
+
+    z-index: 2;
+
+    color: white;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================================
+   LARGE IMAGE SECTION
+===================================================== */
+
+.gallery {
+    margin-top: 30px;
+
+    padding-bottom: 90px;
+
+    text-align: center;
+}
+
+.gallery-label {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    color: #397761;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 28px;
+}
+
+.carousel {
+    width: 100%;
+
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+
+    gap: 22px;
+
+    width: max-content;
+
+    transition:
+        transform 0.6s ease;
+}
+
+.slide {
+    width: 560px;
+
+    height: 320px;
+
+    object-fit: cover;
+
+    border-radius: 25px;
+
+    box-shadow:
+        0 15px 35px
+        rgba(28,69,55,0.16);
+}
+
+
+/* =====================================================
+   CAROUSEL BUTTONS
+===================================================== */
+
+.carousel-controls {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 16px;
+
+    margin-top: 28px;
+}
+
+.carousel-button {
+    width: 50px;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: #246b57;
+
+    color: white;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition:
+        0.25s;
+}
+
+.carousel-button:hover {
+    background: #194d3e;
+
+    transform:
+        scale(1.08);
+}
+
+
+/* =====================================================
+   ENDING
+===================================================== */
+
+.ending {
+    text-align: center;
+
+    padding:
+        80px 20px 100px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(86,172,141,0.10),
+            transparent 65%
+        );
+}
+
+.ending h2 {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(30px,4vw,48px);
+
+    font-weight: 800;
+
+    color: #164c3b;
+
+    margin-bottom: 18px;
+}
+
+.ending p {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-style: italic;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: #668077;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+    min-height: 145px;
+
+    background:
+        linear-gradient(
+            120deg,
+            #153f32,
+            #246b57
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    color: white;
+}
+
+.footer-title {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 22px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 9px;
+}
+
+.footer-text {
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 13px;
+
+    font-style: italic;
+
+    opacity: 0.85;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .welcome {
+        padding-left: 40px;
+        padding-right: 40px;
+    }
+
+    .medical-visuals {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .visual-card {
+        width: 175px;
+        height: 270px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: 70px;
+
+        padding:
+            0 10px 0 6px;
+    }
+
+    .logo {
+        width: 78px;
+
+        height: 78px;
+
+        margin-left: -9px;
+    }
+
+    .nav-title {
+        font-size: 27px;
+
+        letter-spacing: 1px;
+    }
+
+    .nav-right {
+        gap: 5px;
+    }
+
+    .nav-action,
+    .home {
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 14px;
+    }
+
+    .welcome {
+        padding:
+            70px 25px 50px;
+    }
+
+    .welcome h1 {
+        font-size: 52px;
+
+        letter-spacing: -2px;
+    }
+
+    .welcome-message {
+        font-size: 19px;
+
+        margin-bottom: 45px;
+    }
+
+    .menu-item {
+        padding:
+            20px 22px;
+    }
+
+    .menu-button {
+        font-size: 28px;
+    }
+
+    .menu-hook {
+        font-size: 13px;
+    }
+
+    .medical-visuals {
+        padding:
+            30px 20px 70px;
+    }
+
+    .visual-grid {
+        gap: 14px;
+    }
+
+    .visual-card {
+        width: 165px;
+
+        height: 250px;
+
+        border-radius: 22px;
+    }
+
+    .visual-label {
+        font-size: 17px;
+
+        bottom: 15px;
+
+        left: 15px;
+    }
+
+    .slide {
+        width: 82vw;
+
+        height: 260px;
+
+        border-radius: 20px;
+    }
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 430px) {
+
+    .logo {
+        width: 66px;
+
+        height: 66px;
+    }
+
+    .nav-title {
+        font-size: 22px;
+    }
+
+    .nav-action,
+    .home {
+        width: 31px;
+
+        height: 31px;
+
+        font-size: 12px;
+    }
+
+    .welcome h1 {
+        font-size: 43px;
+    }
+
+    .welcome-message {
+        font-size: 17px;
+    }
+
+    .menu-button {
+        font-size: 25px;
+    }
+
+    .visual-card {
+        width: 150px;
+
+        height: 225px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVIGATION
+===================================================== -->
+
+<header class="navbar">
+
+
+    <!-- LOGO -->
+
+    <img
+        src="logo.png"
+        alt="MedGuide Logo"
+        class="logo"
+    >
+
+
+    <!-- CENTER TITLE -->
+
+    <div class="nav-title">
+        MedGuide
+    </div>
+
+
+    <!-- RIGHT CONTROLS -->
+
+    <div class="nav-right">
+
+
+        <!-- BACK -->
+
+        <button
+            class="nav-action undo"
+            onclick="history.back()"
+            title="Go Back"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </button>
+
+
+        <!-- FORWARD -->
+
+        <button
+            class="nav-action redo"
+            onclick="history.forward()"
+            title="Go Forward"
+        >
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+
+        <!-- HOME -->
+
+        <button
+            class="home"
+            onclick="goHome()"
+            title="Home"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     WELCOME
+===================================================== -->
+
+<section class="welcome">
+
+
+    <h1>
+
+        Welcome to
+
+        <span>
+            MedGuide
+        </span>
+
+    </h1>
+
+
+    <p class="welcome-message">
+
+        Understand your body.
+        Recognize the signs.
+        Make informed decisions.
+
+    </p>
+
+
+
+    <!-- =================================================
+         FIVE MAIN AREAS
+    ================================================= -->
+
+    <div class="menu">
+
+
+        <!-- DISEASES -->
+
+        <div class="menu-item">
+
+            <button
+                class="menu-button"
+                onclick="openPage('Diseases')"
+            >
+
+                Diseases
+
+            </button>
+
+            <p class="menu-hook">
+
+                Know the signs before they become serious.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- YOUR BODY -->
+
+        <div class="menu-item">
+
+            <button
+                class="menu-button"
+                onclick="openPage('Your Body')"
+            >
+
+                Your Body
+
+            </button>
+
+            <p class="menu-hook">
+
+                Discover what keeps you alive.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- WHAT WE GET WRONG -->
+
+        <div class="menu-item">
+
+            <button
+                class="menu-button"
+                onclick="openPage('What We Get Wrong')"
+            >
+
+                What We Get Wrong
+
+            </button>
+
+            <p class="menu-hook">
+
+                Some health advice isn't as right
+                as we think.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- IMPACT -->
+
+        <div class="menu-item">
+
+            <button
+                class="menu-button"
+                onclick="openPage('Impact')"
+            >
+
+                Impact
+
+            </button>
+
+            <p class="menu-hook">
+
+                Health can change a community.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- SOURCES -->
+
+        <div class="menu-item">
+
+    <button
+        class="menu-button"
+        onclick="openPage('Connect')"
+    >
+
+        Connect
+
+    </button>
+
+    <p class="menu-hook">
+
+        Find yourself, find your voice and extend your hand to help others do the same..
+
+    </p>
+
+</div>
+
+</section>
+
+
+
+<!-- =====================================================
+     MEDICAL VISUAL STORY
+===================================================== -->
+
+<section class="medical-visuals">
+
+
+    <div class="visual-title">
+
+        THE SCIENCE BEHIND HEALTH
+
+    </div>
+
+
+    <div class="visual-grid">
+
+
+        <!-- HEART -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=1200&q=90"
+                alt="Human heart"
+            >
+
+            <div class="visual-label">
+                Heart
+            </div>
+
+        </div>
+
+
+
+        <!-- BRAIN -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1559757175-0eb30cd8c063?auto=format&fit=crop&w=1200&q=90"
+                alt="Human brain"
+            >
+
+            <div class="visual-label">
+                Brain
+            </div>
+
+        </div>
+
+
+
+        <!-- DOCTOR -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1200&q=90"
+                alt="Doctor"
+            >
+
+            <div class="visual-label">
+                Care
+            </div>
+
+        </div>
+
+
+
+        <!-- DNA -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=1200&q=90"
+                alt="DNA"
+            >
+
+            <div class="visual-label">
+                DNA
+            </div>
+
+        </div>
+
+
+
+        <!-- COMMUNITY -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=90"
+                alt="Healthcare community"
+            >
+
+            <div class="visual-label">
+                Community
+            </div>
+
+        </div>
+
+
+
+        <!-- RESEARCH -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=90"
+                alt="Medical research"
+            >
+
+            <div class="visual-label">
+                Research
+            </div>
+
+        </div>
+
+
+
+        <!-- LAB -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=90"
+                alt="Medical laboratory"
+            >
+
+            <div class="visual-label">
+                Laboratory
+            </div>
+
+        </div>
+
+
+
+        <!-- PATIENTS -->
+
+        <div class="visual-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=90"
+                alt="Doctor and patient"
+            >
+
+            <div class="visual-label">
+                Patients
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LARGE IMAGE SECTION
+===================================================== -->
+
+<section class="gallery">
+
+
+    <div class="gallery-label">
+
+        HEALTH • LIFE • KNOWLEDGE
+
+    </div>
+
+
+    <div class="carousel">
+
+        <div
+            class="carousel-track"
+            id="carouselTrack"
+        >
+
+
+            <img
+                src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=90"
+                class="slide"
+                alt="Medical research"
+            >
+
+
+            <img
+                src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=90"
+                class="slide"
+                alt="Doctor and patient"
+            >
+
+
+            <img
+                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=90"
+                class="slide"
+                alt="Medical laboratory"
+            >
+
+
+            <img
+                src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=90"
+                class="slide"
+                alt="Healthcare"
+            >
+
+        </div>
+
+    </div>
+
+
+
+    <div class="carousel-controls">
+
+
+        <button
+            class="carousel-button"
+            onclick="previousSlide()"
+            title="Previous"
+        >
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+        </button>
+
+
+        <button
+            class="carousel-button"
+            onclick="nextSlide()"
+            title="Next"
+        >
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ENDING
+===================================================== -->
+
+<section class="ending">
+
+
+    <h2>
+
+        Your knowledge can secure your life.
+
+    </h2>
+
+
+    <p>
+
+        Understand. Recognize. Decide.
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+
+    <div class="footer-title">
+
+        MEDGUIDE
+
+    </div>
+
+
+    <div class="footer-text">
+
+        Knowledge • Understanding • Life
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+
+/* =====================================================
+   PAGE NAVIGATION — FIXED
+===================================================== */
+
+function openPage(page) {
+
+    const pages = {
+
+        "Diseases":
+            "MedGuide _ Top 5 Deadly Diseases.html",
+
+        "Your Body":
+            "Your Body.html",
+
+        "What We Get Wrong":
+            "What We Get Wrong.html",
+
+        "Impact":
+            "Impact.html",
+
+        "Connect":
+            "Connect.html"
+
+    };
+
+
+    if (pages[page]) {
+
+        window.location.href = pages[page];
+
+    }
+
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function goHome() {
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   IMAGE CAROUSEL
+===================================================== */
+
+let currentSlide = 0;
+
+
+const track =
+    document.getElementById(
+        "carouselTrack"
+    );
+
+
+const slides =
+    document.querySelectorAll(
+        ".slide"
+    );
+
+
+function updateCarousel() {
+
+    if (!slides.length)
+        return;
+
+
+    const slideWidth =
+        slides[0].offsetWidth + 22;
+
+
+    track.style.transform =
+        `translateX(-${
+            currentSlide * slideWidth
+        }px)`;
+
+}
+
+
+function nextSlide() {
+
+    if (
+        currentSlide <
+        slides.length - 1
+    ) {
+
+        currentSlide++;
+
+        updateCarousel();
+
+    }
+
+}
+
+
+function previousSlide() {
+
+    if (currentSlide > 0) {
+
+        currentSlide--;
+
+        updateCarousel();
+
+    }
+
+}
+
+
+window.addEventListener(
+    "resize",
+    updateCarousel
+);
+
+
+</script>
+
+
+</body>
+
+</html>

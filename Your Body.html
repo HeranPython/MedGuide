@@ -1,0 +1,2943 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>MedGuide | Your Body</title>
+
+<link
+rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family: Arial, sans-serif;
+
+    color: #effff9;
+
+    background:
+
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(71, 196, 153, 0.20),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(125, 100, 220, 0.17),
+            transparent 27%
+        ),
+
+        radial-gradient(
+            circle at 20% 70%,
+            rgba(231, 177, 71, 0.10),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(227, 93, 122, 0.12),
+            transparent 25%
+        ),
+
+        linear-gradient(
+            135deg,
+            #061914 0%,
+            #092a21 45%,
+            #071d18 100%
+        );
+
+    background-attachment: fixed;
+}
+
+
+/* =====================================================
+   BACKGROUND GLOW
+===================================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 650px;
+    height: 650px;
+
+    left: 50%;
+    top: 45%;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(68, 190, 149, 0.08),
+            transparent 68%
+        );
+
+    pointer-events: none;
+
+    z-index: -3;
+}
+
+
+/* =====================================================
+   TINY NAVIGATION
+===================================================== */
+
+.navbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 52px;
+
+    padding: 0 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    z-index: 100;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(4, 22, 17, 0.55),
+            rgba(4, 22, 17, 0.05)
+        );
+
+    pointer-events: none;
+}
+
+
+/* MEDGUIDE */
+
+.logo-text {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 17px;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+
+    color: rgba(255,255,255,0.82);
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    transition: 0.3s;
+}
+
+.logo-text:hover {
+
+    color: #78e2bd;
+
+    transform: translateY(-1px);
+}
+
+
+/* NAV CONTROLS */
+
+.nav-controls {
+
+    display: flex;
+
+    gap: 5px;
+
+    pointer-events: auto;
+}
+
+
+.nav-button {
+
+    width: 29px;
+
+    height: 29px;
+
+    border: none;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.045);
+
+    color:
+        rgba(235,255,248,0.65);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+.nav-button:hover {
+
+    background:
+        rgba(255,255,255,0.13);
+
+    color: white;
+
+    transform:
+        scale(1.08);
+}
+
+
+/* HOME HAS SLIGHTLY MORE VISIBILITY */
+
+.home-button {
+
+    color: #e8c76b;
+}
+
+
+/* =====================================================
+   FLOATING DECORATIONS
+===================================================== */
+
+.decor {
+
+    position: fixed;
+
+    pointer-events: none;
+
+    user-select: none;
+
+    z-index: 0;
+
+    opacity: 0.55;
+}
+
+
+/* STARS */
+
+.star {
+
+    color: #e6ca75;
+
+    font-size: 15px;
+
+    animation:
+        drift 7s ease-in-out infinite;
+}
+
+
+/* SMALL SPARKLES */
+
+.sparkle {
+
+    color: #8ce3c2;
+
+    font-size: 11px;
+
+    animation:
+        sparkle 4s ease-in-out infinite;
+}
+
+
+/* CIRCLES */
+
+.circle {
+
+    border:
+        1px solid
+        rgba(103, 220, 180, 0.38);
+
+    border-radius: 50%;
+
+    animation:
+        drift 9s ease-in-out infinite;
+}
+
+
+/* DIAMONDS */
+
+.diamond {
+
+    width: 11px;
+
+    height: 11px;
+
+    border:
+        1px solid
+        rgba(212, 182, 247, 0.55);
+
+    transform: rotate(45deg);
+
+    animation:
+        diamondFloat 8s ease-in-out infinite;
+}
+
+
+/* LEAVES */
+
+.leaf {
+
+    color:
+        rgba(108,205,163,0.65);
+
+    font-size: 19px;
+
+    animation:
+        drift 8s ease-in-out infinite;
+}
+
+
+/* DIFFERENT POSITIONS */
+
+.star1 {
+    top: 12%;
+    left: 8%;
+}
+
+.star2 {
+    top: 18%;
+    left: 29%;
+    animation-delay: 1.2s;
+}
+
+.star3 {
+    top: 10%;
+    right: 20%;
+    animation-delay: 2s;
+}
+
+.star4 {
+    top: 36%;
+    right: 7%;
+    animation-delay: 0.5s;
+}
+
+.star5 {
+    top: 60%;
+    left: 9%;
+    animation-delay: 2.5s;
+}
+
+.star6 {
+    bottom: 14%;
+    right: 16%;
+    animation-delay: 1s;
+}
+
+.sparkle1 {
+    top: 25%;
+    left: 18%;
+}
+
+.sparkle2 {
+    top: 42%;
+    right: 22%;
+    animation-delay: 1s;
+}
+
+.sparkle3 {
+    top: 70%;
+    right: 8%;
+    animation-delay: 2s;
+}
+
+.sparkle4 {
+    bottom: 25%;
+    left: 28%;
+    animation-delay: 0.5s;
+}
+
+.circle1 {
+
+    width: 14px;
+    height: 14px;
+
+    top: 22%;
+    left: 5%;
+}
+
+.circle2 {
+
+    width: 24px;
+    height: 24px;
+
+    top: 48%;
+    left: 12%;
+
+
+    opacity: 0.3;
+}
+
+.circle3 {
+
+    width: 12px;
+    height: 12px;
+
+    top: 72%;
+    right: 18%;
+}
+
+.circle4 {
+
+    width: 30px;
+    height: 30px;
+
+    bottom: 12%;
+    left: 7%;
+
+    opacity: 0.25;
+}
+
+.diamond1 {
+
+    top: 17%;
+    right: 34%;
+}
+
+.diamond2 {
+
+    top: 58%;
+    left: 20%;
+
+    animation-delay: 2s;
+}
+
+.diamond3 {
+
+    bottom: 18%;
+    right: 30%;
+
+    animation-delay: 1s;
+}
+
+.leaf1 {
+
+    top: 30%;
+    right: 13%;
+}
+
+.leaf2 {
+
+    bottom: 30%;
+    left: 15%;
+
+    animation-delay: 2s;
+}
+
+.leaf3 {
+
+    top: 76%;
+    left: 42%;
+
+    animation-delay: 1s;
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+main {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   INTRO
+===================================================== */
+
+.intro {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding:
+        100px 25px 80px;
+
+    position: relative;
+}
+
+
+/* INTRO CONTENT */
+
+.intro-content {
+
+    max-width: 850px;
+
+    animation:
+        introAppear 1.4s ease forwards;
+}
+
+
+.eyebrow {
+
+    font-size: 11px;
+
+    letter-spacing: 6px;
+
+    font-weight: 900;
+
+    color: #72d9b6;
+
+    margin-bottom: 22px;
+}
+
+
+.intro h1 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(62px, 11vw, 125px);
+
+    line-height: 0.9;
+
+    letter-spacing: -6px;
+
+    font-weight: 900;
+
+    margin-bottom: 35px;
+
+    background:
+        linear-gradient(
+            100deg,
+            #ffffff,
+            #91e7c7 45%,
+            #e7c66b
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+
+.intro-hook {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(21px, 3vw, 31px);
+
+    line-height: 1.4;
+
+    font-weight: 800;
+
+    max-width: 700px;
+
+    margin: auto;
+
+    color: #e5f7f0;
+}
+
+
+.intro-hook span {
+
+    color: #e6c76c;
+}
+
+
+.intro-description {
+
+    max-width: 610px;
+
+    margin:
+        24px auto 0;
+
+    color: #a9cfc1;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* ENTER */
+
+.enter-button {
+
+    margin-top: 42px;
+
+    padding:
+        15px 28px;
+
+    border:
+        1px solid
+        rgba(119,225,190,0.45);
+
+    border-radius: 50px;
+
+    background:
+        rgba(72,184,145,0.10);
+
+    color: #9debd1;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+    box-shadow:
+        0 0 30px
+        rgba(62,185,144,0.08);
+}
+
+
+.enter-button:hover {
+
+    background:
+        rgba(72,184,145,0.20);
+
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    box-shadow:
+        0 10px 45px
+        rgba(62,185,144,0.18);
+}
+
+
+.enter-button i {
+
+    margin-left: 9px;
+}
+
+
+/* =====================================================
+   ORGAN JOURNEY
+===================================================== */
+
+.journey {
+
+    display: none;
+
+    position: relative;
+}
+
+
+/* ACTIVE */
+
+.journey.active {
+
+    display: block;
+}
+
+
+/* =====================================================
+   ORGAN SCENE
+===================================================== */
+
+.organ-scene {
+
+    min-height: 100vh;
+
+    padding:
+        100px 25px 100px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+
+    opacity: 0;
+
+    transform:
+        translateY(35px)
+        scale(0.97);
+
+    animation:
+        sceneIn 1s ease forwards;
+}
+
+
+/* =====================================================
+   ORGAN CONTENT
+===================================================== */
+
+.organ-content {
+
+    width: 100%;
+
+    max-width: 1050px;
+}
+
+
+/* ORGAN NUMBER */
+
+.organ-number {
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    color: #70d9b4;
+
+    margin-bottom: 15px;
+}
+
+
+/* ORGAN IMAGE */
+
+.organ-icon {
+
+    font-size:
+        clamp(95px, 15vw, 180px);
+
+    line-height: 1;
+
+    display: inline-block;
+
+    margin-bottom: 15px;
+
+    filter:
+        drop-shadow(
+            0 0 28px
+            rgba(119,222,184,0.18)
+        );
+
+    animation:
+        organFloat 4s ease-in-out infinite;
+}
+
+
+/* ORGAN TITLE */
+
+.organ-title {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(45px, 7vw, 78px);
+
+    font-weight: 900;
+
+    letter-spacing: -2px;
+
+    margin-bottom: 16px;
+}
+
+
+/* HOOK */
+
+.organ-hook {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(20px, 2.7vw, 28px);
+
+    font-weight: 800;
+
+    max-width: 750px;
+
+    line-height: 1.4;
+
+    margin:
+        0 auto 18px;
+
+    color: #e7f7f1;
+}
+
+
+/* DESCRIPTION */
+
+.organ-description {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #a9cfc1;
+
+    font-size: 16px;
+
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   FACT CARDS
+===================================================== */
+
+.facts {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 16px;
+
+    max-width: 920px;
+
+    margin:
+        45px auto 0;
+}
+
+
+.fact {
+
+    min-height: 190px;
+
+    padding: 23px;
+
+    text-align: left;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.075),
+            rgba(255,255,255,0.025)
+        );
+
+    border:
+        1px solid
+        rgba(255,255,255,0.09);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.13);
+
+    backdrop-filter:
+        blur(12px);
+
+    transition:
+        transform 0.35s,
+        background 0.35s;
+}
+
+
+.fact:hover {
+
+    transform:
+        translateY(-9px);
+
+    background:
+        rgba(255,255,255,0.10);
+}
+
+
+.fact-number {
+
+    color: #e4c66c;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 12px;
+}
+
+
+.fact h3 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 20px;
+
+    margin-bottom: 10px;
+
+    color: white;
+}
+
+
+.fact p {
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    color: #b4d4c9;
+}
+
+
+/* =====================================================
+   FUNNY LINE
+===================================================== */
+
+.funny-line {
+
+    max-width: 700px;
+
+    margin:
+        35px auto 0;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size: 18px;
+
+    font-style: italic;
+
+    line-height: 1.6;
+
+    color: #e5c76c;
+}
+
+
+/* =====================================================
+   NEXT
+===================================================== */
+
+.next-button {
+
+    margin-top: 35px;
+
+    padding:
+        13px 25px;
+
+    border:
+        1px solid
+        rgba(112,225,189,0.35);
+
+    border-radius: 50px;
+
+    background:
+        rgba(112,225,189,0.07);
+
+    color: #8ee4c4;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.next-button:hover {
+
+    background:
+        rgba(112,225,189,0.16);
+
+    transform:
+        translateX(6px);
+}
+
+
+.next-button i {
+
+    margin-left: 8px;
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+.progress {
+
+    position: fixed;
+
+    bottom: 22px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    z-index: 50;
+
+    display: none;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding:
+        8px 13px;
+
+    border-radius: 30px;
+
+    background:
+        rgba(3,25,19,0.65);
+
+    border:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    backdrop-filter:
+        blur(10px);
+}
+
+
+.progress.active {
+
+    display: flex;
+}
+
+
+.progress-dot {
+
+    width: 7px;
+
+    height: 7px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,0.18);
+
+    transition: 0.3s;
+}
+
+
+.progress-dot.active {
+
+    width: 20px;
+
+    border-radius: 10px;
+
+    background:
+        #73dcb8;
+}
+
+
+/* =====================================================
+   FINAL SCENE
+===================================================== */
+
+.final-scene {
+
+    min-height: 100vh;
+
+    padding:
+        120px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+.final-content {
+
+    max-width: 850px;
+}
+
+
+.final-small {
+
+    color: #70d9b4;
+
+    font-size: 11px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 20px;
+}
+
+
+.final-content h2 {
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(42px, 7vw, 78px);
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+
+.final-content p {
+
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #b6d6ca;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+.final-joke {
+
+    margin-top: 38px;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    font-size:
+        clamp(20px, 3vw, 28px);
+
+    font-weight: 800;
+
+    line-height: 1.5;
+
+    color: #e8c86c;
+}
+
+
+.restart-button {
+
+    margin-top: 35px;
+
+    padding:
+        13px 25px;
+
+    border-radius: 50px;
+
+    border:
+        1px solid
+        rgba(112,225,189,0.35);
+
+    background:
+        rgba(112,225,189,0.07);
+
+    color: #8ee4c4;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.restart-button:hover {
+
+    background:
+        rgba(112,225,189,0.16);
+
+    transform:
+        scale(1.04);
+}
+
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes introAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+@keyframes sceneIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(0.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+@keyframes organFloat {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px)
+            rotate(2deg);
+    }
+
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(-2deg);
+    }
+}
+
+
+@keyframes drift {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+
+        transform:
+            translateY(-18px)
+            rotate(8deg);
+    }
+
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+}
+
+
+@keyframes diamondFloat {
+
+    0% {
+
+        transform:
+            rotate(45deg)
+            translateY(0);
+    }
+
+    50% {
+
+        transform:
+            rotate(135deg)
+            translateY(-15px);
+    }
+
+    100% {
+
+        transform:
+            rotate(225deg)
+            translateY(0);
+    }
+}
+
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+
+        opacity: 0.2;
+
+        transform:
+            scale(0.7);
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.4);
+    }
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 850px) {
+
+    .facts {
+
+        grid-template-columns:
+            1fr;
+
+        max-width: 600px;
+    }
+
+    .fact {
+
+        min-height: auto;
+    }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        padding:
+            0 13px;
+    }
+
+    .logo-text {
+
+        font-size: 15px;
+    }
+
+    .nav-button {
+
+        width: 27px;
+
+        height: 27px;
+
+        font-size: 10px;
+    }
+
+    .intro {
+
+        padding:
+            90px 20px 70px;
+    }
+
+    .intro h1 {
+
+        font-size: 57px;
+
+        letter-spacing: -3px;
+    }
+
+    .intro-hook {
+
+        font-size: 20px;
+    }
+
+    .intro-description {
+
+        font-size: 14px;
+    }
+
+    .organ-scene {
+
+        padding:
+            90px 20px 100px;
+    }
+
+    .organ-icon {
+
+        font-size: 105px;
+    }
+
+    .organ-title {
+
+        font-size: 44px;
+    }
+
+    .organ-hook {
+
+        font-size: 20px;
+    }
+
+    .organ-description {
+
+        font-size: 14px;
+    }
+
+    .fact {
+
+        padding: 20px;
+    }
+
+    .funny-line {
+
+        font-size: 16px;
+    }
+
+    .progress {
+
+        bottom: 13px;
+    }
+
+    .decor {
+
+        opacity: 0.4;
+    }
+
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .intro h1 {
+
+        font-size: 49px;
+    }
+
+    .organ-title {
+
+        font-size: 39px;
+    }
+
+    .organ-icon {
+
+        font-size: 90px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TINY NAVIGATION
+===================================================== -->
+
+<header class="navbar">
+
+    <div
+        class="logo-text"
+        onclick="goHome()"
+    >
+        MedGuide
+    </div>
+
+
+    <div class="nav-controls">
+
+        <button
+            class="nav-button"
+            onclick="history.back()"
+            title="Back"
+        >
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </button>
+
+
+        <button
+            class="nav-button"
+            onclick="history.forward()"
+            title="Forward"
+        >
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+
+        <button
+            class="nav-button home-button"
+            onclick="goHome()"
+            title="Home"
+        >
+
+            <i class="fa-solid fa-house"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     FLOATING DECORATIONS
+===================================================== -->
+
+<div class="decor star star1">✦</div>
+<div class="decor star star2">✦</div>
+<div class="decor star star3">✦</div>
+<div class="decor star star4">✦</div>
+<div class="decor star star5">✦</div>
+<div class="decor star star6">✦</div>
+
+<div class="decor sparkle sparkle1">✧</div>
+<div class="decor sparkle sparkle2">✧</div>
+<div class="decor sparkle sparkle3">✧</div>
+<div class="decor sparkle sparkle4">✧</div>
+
+<div class="decor circle circle1"></div>
+<div class="decor circle circle2"></div>
+<div class="decor circle circle3"></div>
+<div class="decor circle circle4"></div>
+
+<div class="decor diamond diamond1"></div>
+<div class="decor diamond diamond2"></div>
+<div class="decor diamond diamond3"></div>
+
+<div class="decor leaf leaf1">❧</div>
+<div class="decor leaf leaf2">❧</div>
+<div class="decor leaf leaf3">❧</div>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main>
+
+
+<!-- =====================================================
+     INTRODUCTION
+===================================================== -->
+
+<section
+    class="intro"
+    id="intro"
+>
+
+    <div class="intro-content">
+
+        <div class="eyebrow">
+            MEDGUIDE • YOUR BODY
+        </div>
+
+
+        <h1>
+            Your Body
+        </h1>
+
+
+        <div class="intro-hook">
+
+            You carry around an entire universe
+            every single day.
+
+            <br>
+
+            <span>
+                And somehow, you still forget to drink water.
+            </span>
+
+        </div>
+
+
+        <p class="intro-description">
+
+            Seven stops.
+            Strange facts.
+            A few secrets your biology teacher
+            probably didn't tell you.
+
+            Ready?
+
+        </p>
+
+
+        <button
+            class="enter-button"
+            onclick="startJourney()"
+        >
+
+            ENTER THE BODY
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     ORGAN JOURNEY
+===================================================== -->
+
+<section
+    class="journey"
+    id="journey"
+>
+
+
+<!-- =====================================================
+     BRAIN
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            01 • THE CONTROL ROOM
+        </div>
+
+
+        <div class="organ-icon">
+            🧠
+        </div>
+
+
+        <h2 class="organ-title">
+            The Brain
+        </h2>
+
+
+        <p class="organ-hook">
+
+            Meet the organ that has an opinion
+            about absolutely everything you do.
+
+        </p>
+
+
+        <p class="organ-description">
+
+            It is constantly receiving information,
+            making decisions, controlling movement,
+            creating memories and somehow allowing
+            you to read this sentence.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    Surprisingly Hungry
+                </h3>
+
+                <p>
+                    Your brain is only a small part
+                    of your body, but it uses a surprisingly
+                    large share of your body's energy.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    Night Shift
+                </h3>
+
+                <p>
+                    Going to sleep does not mean
+                    your brain closes the office.
+                    It keeps working while you sleep.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Electrical Gossip
+                </h3>
+
+                <p>
+                    Neurons communicate using
+                    electrical signals and chemicals,
+                    creating an enormous communication network.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            Basically, the brain is the CEO,
+            receptionist, security guard and
+            employee of the month...
+
+            <br>
+
+            <strong>
+                all at the same time.
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            MEET THE HEART
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HEART
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            02 • THE NONSTOP WORKER
+        </div>
+
+
+        <div class="organ-icon">
+            ❤️
+        </div>
+
+
+        <h2 class="organ-title">
+            The Heart
+        </h2>
+
+
+        <p class="organ-hook">
+
+            The employee who literally refuses
+            to take a day off.
+
+        </p>
+
+
+        <p class="organ-description">
+
+            Your heart keeps blood moving around
+            your body, delivering oxygen and nutrients
+            while carrying waste away.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    No Weekends
+                </h3>
+
+                <p>
+                    Your heart keeps beating day and night,
+                    including weekends, holidays and
+                    every exam you have ever taken.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    It Has Its Own Rhythm
+                </h3>
+
+                <p>
+                    Specialized cells in the heart
+                    generate electrical signals that
+                    help coordinate its beating.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Four Rooms
+                </h3>
+
+                <p>
+                    The heart has four chambers,
+                    working together to keep blood
+                    moving through two circulation loops.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            If your body were an office,
+            the heart would be the employee who says:
+
+            <br>
+
+            <strong>
+                "I'll just keep doing everything."
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            MEET THE LUNGS
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LUNGS
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            03 • THE AIR TRAFFIC CONTROL
+        </div>
+
+
+        <div class="organ-icon">
+            🫁
+        </div>
+
+
+        <h2 class="organ-title">
+            The Lungs
+        </h2>
+
+
+        <p class="organ-hook">
+
+            Two squishy-looking organs
+            doing one extremely important job:
+
+            <br>
+
+            keeping you supplied with oxygen.
+
+        </p>
+
+
+        <p class="organ-description">
+
+            Every breath moves air into your lungs,
+            where oxygen can enter the blood and
+            carbon dioxide can leave it.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    Tiny Air Sacs
+                </h3>
+
+                <p>
+                    Deep inside your lungs are millions
+                    of tiny air sacs called alveoli,
+                    where gas exchange occurs.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    Not Perfectly Equal
+                </h3>
+
+                <p>
+                    Your right lung is generally a little
+                    larger than your left because the heart
+                    occupies space on the left side.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Automatic Mode
+                </h3>
+
+                <p>
+                    You do not normally have to remember
+                    every breath. Your nervous system
+                    automatically regulates breathing.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            The lungs are basically the
+            company's air-conditioning department.
+
+            <br>
+
+            <strong>
+                Nobody notices them until something goes wrong.
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            MEET THE LIVER
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LIVER
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            04 • THE CHEMISTRY DEPARTMENT
+        </div>
+
+
+        <div class="organ-icon">
+            🟤
+        </div>
+
+
+        <h2 class="organ-title">
+            The Liver
+        </h2>
+
+
+        <p class="organ-hook">
+
+            The organ quietly handling
+            an absurd number of jobs.
+
+        </p>
+
+
+        <p class="organ-description">
+
+            The liver helps process nutrients,
+            produces important substances,
+            stores energy and helps your body
+            deal with certain harmful substances.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    Storage Room
+                </h3>
+
+                <p>
+                    The liver stores substances including
+                    glycogen, a form of stored glucose
+                    that can be used when needed.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    Chemical Factory
+                </h3>
+
+                <p>
+                    The liver makes many important
+                    proteins and substances used
+                    throughout the body.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Regeneration Superstar
+                </h3>
+
+                <p>
+                    Liver tissue has a remarkable ability
+                    to regenerate after certain types
+                    of injury or partial removal.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            While everyone else is busy getting attention,
+            the liver is in the corner doing approximately
+
+            <br>
+
+            <strong>
+                47 different jobs nobody remembers to thank it for.
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            MEET THE KIDNEYS
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     KIDNEYS
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            05 • THE FILTERING TEAM
+        </div>
+
+
+        <div class="organ-icon">
+            🫘
+        </div>
+
+
+        <h2 class="organ-title">
+            The Kidneys
+        </h2>
+
+
+        <p class="organ-hook">
+
+            Tiny bean-shaped quality-control officers
+            checking what stays and what leaves.
+
+        </p>
+
+
+        <p class="organ-description">
+
+            Your kidneys filter blood,
+            help regulate fluid and electrolyte balance,
+            and produce urine as part of waste removal.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    Filter Masters
+                </h3>
+
+                <p>
+                    Your kidneys continuously filter
+                    your blood and carefully adjust
+                    what the body keeps or removes.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    Hormone Helpers
+                </h3>
+
+                <p>
+                    Kidneys also make hormones involved
+                    in blood pressure regulation and
+                    red blood cell production.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Balance Managers
+                </h3>
+
+                <p>
+                    They help maintain the right balance
+                    of water, salts and other substances
+                    in your body.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            The kidneys are basically quality control.
+
+            <br>
+
+            <strong>
+                "This can stay. This can go. Who approved this?"
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            MEET THE STOMACH
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     STOMACH
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            06 • THE FOOD PROCESSING UNIT
+        </div>
+
+
+        <div class="organ-icon">
+            🥣
+        </div>
+
+
+        <h2 class="organ-title">
+            The Stomach
+        </h2>
+
+
+        <p class="organ-hook">
+
+            You put food in.
+
+            <br>
+
+            The stomach says:
+
+            <span>
+                "Leave it to me."
+            </span>
+
+        </p>
+
+
+        <p class="organ-description">
+
+            The stomach stores food temporarily,
+            mixes it and begins breaking it down
+            using mechanical movement and digestive juices.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    Acidic Workplace
+                </h3>
+
+                <p>
+                    Stomach acid helps create an environment
+                    where digestion can occur and helps
+                    break down food.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    It Doesn't Just Sit There
+                </h3>
+
+                <p>
+                    Muscular contractions mix food with
+                    digestive fluids, turning it into
+                    a semi-liquid mixture.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Protective Walls
+                </h3>
+
+                <p>
+                    A protective mucus layer helps
+                    shield the stomach lining from
+                    its own acidic environment.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            The stomach is the department that receives
+            your questionable food decisions...
+
+            <br>
+
+            <strong>
+                and somehow still tries to process the paperwork.
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            MEET THE BONES
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     BONES
+===================================================== -->
+
+<section class="organ-scene">
+
+    <div class="organ-content">
+
+        <div class="organ-number">
+            07 • THE FRAMEWORK
+        </div>
+
+
+        <div class="organ-icon">
+            🦴
+        </div>
+
+
+        <h2 class="organ-title">
+            Your Bones
+        </h2>
+
+
+        <p class="organ-hook">
+
+            The original support system.
+
+            <br>
+
+            Literally holding everything together.
+
+        </p>
+
+
+        <p class="organ-description">
+
+            Your skeleton provides structure,
+            protects important organs,
+            allows movement with muscles
+            and stores important minerals.
+
+        </p>
+
+
+        <div class="facts">
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 01
+                </div>
+
+                <h3>
+                    Living Tissue
+                </h3>
+
+                <p>
+                    Bones are living tissue.
+                    They constantly undergo processes
+                    that maintain and remodel them.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 02
+                </div>
+
+                <h3>
+                    Blood Factory
+                </h3>
+
+                <p>
+                    Bone marrow inside certain bones
+                    is involved in producing blood cells.
+                </p>
+
+            </div>
+
+
+            <div class="fact">
+
+                <div class="fact-number">
+                    FACT 03
+                </div>
+
+                <h3>
+                    Mineral Bank
+                </h3>
+
+                <p>
+                    Bones store minerals such as calcium
+                    and phosphorus, which the body
+                    can draw on when needed.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="funny-line">
+
+            Bones are basically the building department.
+
+            <br>
+
+            <strong>
+                "Without us, this whole company collapses."
+            </strong>
+
+        </div>
+
+
+        <button
+            class="next-button"
+            onclick="nextOrgan()"
+        >
+
+            FINISH THE JOURNEY
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section class="final-scene">
+
+    <div class="final-content">
+
+        <div class="final-small">
+            YOU MADE IT
+        </div>
+
+
+        <h2>
+            And that was only
+            the beginning.
+        </h2>
+
+
+        <p>
+
+            Your body is not one machine.
+
+            It is a ridiculous collaboration between
+            organs, cells, tissues, chemical signals,
+            electrical signals and systems that somehow
+            coordinate all of this without sending you
+            a daily meeting invitation.
+
+        </p>
+
+
+        <div class="final-joke">
+
+            So who is the CEO?
+
+            <br><br>
+
+            The brain thinks it is.
+
+            <br>
+
+            The heart thinks it's indispensable.
+
+            <br>
+
+            The lungs want better working conditions.
+
+            <br>
+
+            The liver is doing everyone's paperwork.
+
+            <br>
+
+            And the kidneys are checking the receipts.
+
+            <br><br>
+
+            <strong>
+                Honestly...
+
+                your body is just a company
+                where every department thinks
+                IT is the CEO.
+            </strong>
+
+        </div>
+
+
+        <button
+            class="restart-button"
+            onclick="restartJourney()"
+        >
+
+            <i class="fa-solid fa-rotate-left"></i>
+
+            START AGAIN
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</section>
+
+</main>
+
+
+
+<!-- =====================================================
+     PROGRESS
+===================================================== -->
+
+<div
+    class="progress"
+    id="progress"
+>
+
+    <div class="progress-dot active"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+    <div class="progress-dot"></div>
+
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function goHome() {
+
+    /*
+       CHANGE THIS NAME if your homepage
+       has a different filename.
+    */
+
+    window.location.href =
+        "MedGuide.html";
+
+}
+
+
+/* =====================================================
+   ORGAN JOURNEY
+===================================================== */
+
+const intro =
+    document.getElementById("intro");
+
+const journey =
+    document.getElementById("journey");
+
+const progress =
+    document.getElementById("progress");
+
+const scenes =
+    document.querySelectorAll(".organ-scene");
+
+const dots =
+    document.querySelectorAll(".progress-dot");
+
+
+let currentOrgan = 0;
+
+
+/* =====================================================
+   START
+===================================================== */
+
+function startJourney() {
+
+    intro.style.opacity = "0";
+
+    intro.style.transform =
+        "scale(0.92)";
+
+    setTimeout(function() {
+
+        intro.style.display =
+            "none";
+
+        journey.classList.add(
+            "active"
+        );
+
+        progress.classList.add(
+            "active"
+        );
+
+        currentOrgan = 0;
+
+        showOrgan(currentOrgan);
+
+    }, 650);
+
+}
+
+
+/* =====================================================
+   SHOW ORGAN
+===================================================== */
+
+function showOrgan(index) {
+
+    scenes.forEach(function(scene, i) {
+
+        if (i === index) {
+
+            scene.style.display =
+                "flex";
+
+            scene.style.animation =
+                "none";
+
+            void scene.offsetWidth;
+
+            scene.style.animation =
+                "sceneIn 1s ease forwards";
+
+        } else {
+
+            scene.style.display =
+                "none";
+
+        }
+
+    });
+
+
+    dots.forEach(function(dot, i) {
+
+        dot.classList.toggle(
+            "active",
+            i === index
+        );
+
+    });
+
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+/* =====================================================
+   NEXT ORGAN
+===================================================== */
+
+function nextOrgan() {
+
+    currentOrgan++;
+
+    if (
+        currentOrgan <
+        scenes.length
+    ) {
+
+        showOrgan(
+            currentOrgan
+        );
+
+    } else {
+
+        showFinal();
+
+    }
+
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+function showFinal() {
+
+    scenes.forEach(function(scene) {
+
+        scene.style.display =
+            "none";
+
+    });
+
+    progress.classList.remove(
+        "active"
+    );
+
+    document
+        .querySelector(".final-scene")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* =====================================================
+   RESTART
+===================================================== */
+
+function restartJourney() {
+
+    currentOrgan = 0;
+
+    document
+        .querySelector(".final-scene")
+        .style.display = "none";
+
+    progress.classList.add(
+        "active"
+    );
+
+    showOrgan(0);
+
+}
+
+
+/* =====================================================
+   INITIAL STATE
+===================================================== */
+
+scenes.forEach(function(scene) {
+
+    scene.style.display =
+        "none";
+
+});
+
+</script>
+
+
+</body>
+
+</html>

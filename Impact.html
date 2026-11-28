@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MedGuide — Impact</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+    --bg:#f7fbff;
+    --text:#17233c;
+    --pink:#ff4f9a;
+    --purple:#805cff;
+    --blue:#28a9ff;
+    --cyan:#24d8c5;
+    --yellow:#ffd447;
+    --orange:#ff8a45;
+    --green:#45d483;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Nunito',sans-serif;
+    color:var(--text);
+    background:
+        radial-gradient(circle at 10% 20%,#ffe5f2 0,transparent 22%),
+        radial-gradient(circle at 90% 15%,#e4dcff 0,transparent 25%),
+        radial-gradient(circle at 50% 100%,#dffbf5 0,transparent 30%),
+        var(--bg);
+    overflow-x:hidden;
+}
+
+/* ================= TOP ================= */
+
+.top{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+    z-index:50;
+}
+
+.logo{
+    font-family:'Baloo 2',sans-serif;
+    font-size:29px;
+    font-weight:800;
+    letter-spacing:.5px;
+    background:linear-gradient(
+        90deg,
+        var(--pink),
+        var(--purple),
+        var(--blue),
+        var(--cyan)
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.controls{
+    display:flex;
+    gap:9px;
+}
+
+.control{
+    width:39px;
+    height:39px;
+    border:none;
+    border-radius:50%;
+    background:rgba(255,255,255,.82);
+    box-shadow:0 7px 22px rgba(42,62,110,.12);
+    cursor:pointer;
+    font-size:15px;
+    color:#394968;
+    transition:.25s;
+}
+
+.control:hover{
+    transform:translateY(-3px) scale(1.05);
+}
+
+/* ================= FLOATING WORLD ================= */
+
+.floating{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.float{
+    position:absolute;
+    animation:floatAround linear infinite;
+    opacity:.72;
+}
+
+.float i{
+    filter:drop-shadow(0 5px 10px rgba(80,70,150,.12));
+}
+
+.f1{left:5%;top:18%;color:var(--pink);font-size:25px;animation-duration:10s}
+.f2{left:17%;top:70%;color:var(--yellow);font-size:19px;animation-duration:13s}
+.f3{left:31%;top:12%;color:var(--purple);font-size:23px;animation-duration:9s}
+.f4{left:48%;top:78%;color:var(--cyan);font-size:26px;animation-duration:12s}
+.f5{left:63%;top:18%;color:var(--orange);font-size:20px;animation-duration:11s}
+.f6{left:76%;top:68%;color:var(--blue);font-size:25px;animation-duration:14s}
+.f7{left:91%;top:28%;color:var(--green);font-size:19px;animation-duration:10s}
+.f8{left:84%;top:86%;color:var(--pink);font-size:23px;animation-duration:12s}
+.f9{left:39%;top:47%;color:var(--yellow);font-size:17px;animation-duration:15s}
+.f10{left:3%;top:88%;color:var(--purple);font-size:20px;animation-duration:11s}
+
+@keyframes floatAround{
+    0%,100%{
+        transform:translate(0,0) rotate(0deg);
+    }
+    50%{
+        transform:translate(22px,-30px) rotate(18deg);
+    }
+}
+
+/* ================= MAIN ================= */
+
+main{
+    position:relative;
+    z-index:2;
+    width:min(1050px,92%);
+    margin:auto;
+    padding-top:110px;
+    padding-bottom:90px;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:510px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.mini{
+    font-size:14px;
+    font-weight:900;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--purple);
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-family:'Baloo 2',sans-serif;
+    font-size:clamp(65px,11vw,125px);
+    line-height:.85;
+    font-weight:800;
+    background:linear-gradient(
+        90deg,
+        var(--pink),
+        var(--orange),
+        var(--yellow),
+        var(--green),
+        var(--cyan),
+        var(--blue),
+        var(--purple)
+    );
+    -webkit-background-clip:text;
+    color:transparent;
+    background-size:250%;
+    animation:rainbow 7s linear infinite;
+}
+
+@keyframes rainbow{
+    to{background-position:250% center}
+}
+
+.hero h2{
+    font-family:'Baloo 2',sans-serif;
+    font-size:28px;
+    margin-top:25px;
+}
+
+.hero p{
+    max-width:620px;
+    font-size:17px;
+    line-height:1.6;
+    margin-top:9px;
+    color:#66718a;
+}
+
+/* ================= VISION ================= */
+
+.section{
+    margin:55px 0;
+}
+
+.vision{
+    text-align:center;
+    padding:50px 30px;
+    border-radius:38px;
+    background:rgba(255,255,255,.72);
+    box-shadow:0 20px 60px rgba(54,65,120,.09);
+    backdrop-filter:blur(15px);
+}
+
+.vision-icon{
+    width:75px;
+    height:75px;
+    margin:auto;
+    border-radius:24px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    color:white;
+    background:linear-gradient(135deg,var(--purple),var(--pink));
+    box-shadow:0 12px 28px rgba(128,92,255,.25);
+}
+
+.section-title{
+    font-family:'Baloo 2',sans-serif;
+    font-size:42px;
+    margin-top:18px;
+}
+
+.vision-text{
+    max-width:760px;
+    margin:10px auto 0;
+    font-size:18px;
+    line-height:1.7;
+    color:#606b82;
+}
+
+.highlight{
+    display:block;
+    margin-top:20px;
+    font-family:'Baloo 2',sans-serif;
+    font-size:27px;
+    color:var(--pink);
+}
+
+/* ================= BIG WORDS ================= */
+
+.words{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:30px;
+}
+
+.word{
+    padding:11px 19px;
+    border-radius:100px;
+    font-weight:900;
+    font-size:15px;
+    background:white;
+    box-shadow:0 8px 25px rgba(50,65,110,.08);
+}
+
+.word:nth-child(1){color:var(--pink)}
+.word:nth-child(2){color:var(--purple)}
+.word:nth-child(3){color:var(--blue)}
+.word:nth-child(4){color:var(--green)}
+.word:nth-child(5){color:var(--orange)}
+.word:nth-child(6){color:#e2b500}
+
+/* ================= PROJECTS ================= */
+
+.projects{
+    text-align:center;
+}
+
+.projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:25px;
+}
+
+.project{
+    min-height:145px;
+    padding:25px 18px;
+    border-radius:28px;
+    background:white;
+    box-shadow:0 12px 35px rgba(50,65,110,.08);
+    transition:.3s;
+}
+
+.project:hover{
+    transform:translateY(-7px) rotate(-1deg);
+}
+
+.project i{
+    font-size:27px;
+    margin-bottom:12px;
+}
+
+.project h3{
+    font-family:'Baloo 2',sans-serif;
+    font-size:21px;
+}
+
+.project p{
+    font-size:13px;
+    color:#7b8498;
+    margin-top:3px;
+}
+
+.p1 i{color:var(--green)}
+.p2 i{color:var(--pink)}
+.p3 i{color:var(--purple)}
+.p4 i{color:var(--blue)}
+.p5 i{color:var(--orange)}
+.p6 i{color:#e1b600}
+
+/* ================= PEOPLE ================= */
+
+.people{
+    text-align:center;
+}
+
+.people-line{
+    margin-top:25px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+}
+
+.person{
+    padding:14px 20px;
+    border-radius:20px;
+    background:white;
+    box-shadow:0 9px 28px rgba(50,65,110,.08);
+    font-weight:800;
+    transition:.25s;
+}
+
+.person:hover{
+    transform:translateY(-5px);
+}
+
+.person i{
+    margin-right:7px;
+}
+
+.person:nth-child(1){color:var(--blue)}
+.person:nth-child(2){color:var(--green)}
+.person:nth-child(3){color:var(--purple)}
+.person:nth-child(4){color:var(--orange)}
+.person:nth-child(5){color:var(--pink)}
+.person:nth-child(6){color:#d6a900}
+.person:nth-child(7){color:#e94c68}
+
+/* ================= CONTRIBUTION ================= */
+
+.contribute{
+    position:relative;
+    text-align:center;
+    padding:60px 25px;
+    border-radius:40px;
+    background:linear-gradient(
+        135deg,
+        #fff0f8,
+        #f0ebff,
+        #e9f8ff,
+        #e9fff8
+    );
+    overflow:hidden;
+}
+
+.contribute:before,
+.contribute:after{
+    content:'✦';
+    position:absolute;
+    font-size:90px;
+    opacity:.08;
+}
+
+.contribute:before{
+    left:5%;
+    top:10%;
+}
+
+.contribute:after{
+    right:5%;
+    bottom:5%;
+}
+
+.contribute h2{
+    font-family:'Baloo 2',sans-serif;
+    font-size:48px;
+}
+
+.contribute p{
+    max-width:650px;
+    margin:8px auto;
+    color:#626d83;
+    line-height:1.6;
+}
+
+.actions{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:25px;
+}
+
+.action{
+    font-weight:900;
+    padding:13px 19px;
+    border-radius:18px;
+    background:white;
+    box-shadow:0 8px 22px rgba(50,65,110,.09);
+}
+
+/* ================= FINAL ================= */
+
+.final{
+    text-align:center;
+    padding:90px 20px 30px;
+}
+
+.final .spark{
+    font-size:45px;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    50%{transform:scale(1.25) rotate(12deg)}
+}
+
+.final h2{
+    font-family:'Baloo 2',sans-serif;
+    font-size:45px;
+    margin-top:15px;
+}
+
+.final p{
+    color:#6d778d;
+    font-size:17px;
+}
+
+.final strong{
+    display:block;
+    margin-top:18px;
+    font-size:21px;
+    color:var(--purple);
+}
+
+/* ================= REVEAL ================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:760px){
+
+    .top{
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .control{
+        width:35px;
+        height:35px;
+    }
+
+    main{
+        width:94%;
+        padding-top:95px;
+    }
+
+    .hero{
+        min-height:440px;
+    }
+
+    .hero h2{
+        font-size:24px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .section-title{
+        font-size:34px;
+    }
+
+    .projects-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .project{
+        min-height:135px;
+    }
+
+    .contribute h2{
+        font-size:38px;
+    }
+}
+
+@media(max-width:480px){
+
+    .projects-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:75px;
+    }
+
+    .vision{
+        padding:38px 20px;
+    }
+}
+
+
+/* ================= ROLE LINES ================= */
+
+.roles{
+    text-align:center;
+    margin-top:75px;
+}
+
+.role-list{
+    margin:30px auto 0;
+    max-width:900px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.role{
+    display:grid;
+    grid-template-columns:58px 145px 1fr;
+    align-items:center;
+    min-height:72px;
+    padding:8px 18px 8px 10px;
+    background:rgba(255,255,255,.78);
+    border-radius:22px;
+    box-shadow:0 8px 25px rgba(50,65,110,.07);
+    text-align:left;
+    transition:.3s ease;
+}
+
+.role:hover{
+    transform:translateX(7px);
+    box-shadow:0 14px 35px rgba(50,65,110,.12);
+    background:white;
+}
+
+.role-icon{
+    width:50px;
+    height:50px;
+    border-radius:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    background:white;
+    box-shadow:0 6px 18px rgba(40,50,100,.08);
+}
+
+.role-title{
+    font-family:'Baloo 2',sans-serif;
+    font-size:22px;
+    font-weight:800;
+}
+
+.role-text{
+    font-size:14px;
+    color:#68738a;
+    line-height:1.4;
+    padding-left:10px;
+}
+
+/* ROLE COLORS */
+
+.role-student .role-icon{
+    color:var(--blue);
+    background:#e8f7ff;
+}
+.role-student .role-title{color:var(--blue);}
+
+.role-teacher .role-icon{
+    color:var(--green);
+    background:#eafff3;
+}
+.role-teacher .role-title{color:var(--green);}
+
+.role-professor .role-icon{
+    color:var(--purple);
+    background:#f0ebff;
+}
+.role-professor .role-title{color:var(--purple);}
+
+.role-investor .role-icon{
+    color:#d5a900;
+    background:#fff8d9;
+}
+.role-investor .role-title{color:#d5a900;}
+
+.role-leader .role-icon{
+    color:var(--orange);
+    background:#fff0e7;
+}
+.role-leader .role-title{color:var(--orange);}
+
+.role-supporter .role-icon{
+    color:var(--pink);
+    background:#ffeaf4;
+}
+.role-supporter .role-title{color:var(--pink);}
+
+.role-alumni .role-icon{
+    color:#e1ad00;
+    background:#fff7d9;
+}
+.role-alumni .role-title{color:#e1ad00;}
+
+.role-anyone .role-icon{
+    color:#23bda9;
+    background:#e6fffb;
+}
+.role-anyone .role-title{color:#23bda9;}
+
+
+/* MOBILE */
+
+@media(max-width:650px){
+
+    .role{
+        grid-template-columns:52px 1fr;
+        padding:10px;
+    }
+
+    .role-icon{
+        width:45px;
+        height:45px;
+    }
+
+    .role-title{
+        font-size:20px;
+    }
+
+    .role-text{
+        grid-column:2;
+        padding-left:0;
+        margin-top:-5px;
+        padding-bottom:5px;
+        font-size:13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= FLOATING ICONS ================= -->
+
+<div class="floating">
+
+    <span class="float f1"><i class="fa-solid fa-plane"></i></span>
+    <span class="float f2"><i class="fa-solid fa-diamond"></i></span>
+    <span class="float f3"><i class="fa-solid fa-sparkles"></i></span>
+    <span class="float f4"><i class="fa-solid fa-square"></i></span>
+    <span class="float f5"><i class="fa-solid fa-star"></i></span>
+    <span class="float f6"><i class="fa-solid fa-paper-plane"></i></span>
+    <span class="float f7"><i class="fa-solid fa-circle"></i></span>
+    <span class="float f8"><i class="fa-solid fa-gem"></i></span>
+    <span class="float f9"><i class="fa-solid fa-star"></i></span>
+    <span class="float f10"><i class="fa-solid fa-diamond"></i></span>
+
+</div>
+
+
+<!-- ================= HEADER ================= -->
+
+<header class="top">
+
+    <div class="logo">MedGuide</div>
+
+    <div class="controls">
+
+        <button class="control" onclick="history.back()" title="Back">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <button class="control" onclick="history.forward()" title="Forward">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <button class="control" onclick="goHome()" title="Home">
+            <i class="fa-solid fa-house"></i>
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="mini">You made it this far</div>
+
+    <h1>IMPACT</h1>
+
+    <h2>Knowledge can become a movement.</h2>
+
+    <p>
+        Congratulations on going deeper with MedGuide.
+        But learning is only the beginning.
+    </p>
+
+</section>
+
+
+<!-- ================= VISION ================= -->
+
+<section class="section reveal">
+
+    <div class="vision">
+
+        <div class="vision-icon">
+            <i class="fa-solid fa-earth-africa"></i>
+        </div>
+
+        <h2 class="section-title">
+            The MedGuide Vision
+        </h2>
+
+        <p class="vision-text">
+            Built by students from
+            <strong>Kallamino Special High School</strong>
+            to help communities facing health misinformation,
+            lack of awareness, and preventable medical mishaps.
+        </p>
+
+        <span class="highlight">
+            MedGuide is not just an app. It's a door.
+        </span>
+
+        <div class="words">
+
+            <span class="word">Learn</span>
+            <span class="word">Grow</span>
+            <span class="word">Share</span>
+            <span class="word">Create</span>
+            <span class="word">Connect</span>
+            <span class="word">Impact</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PROJECTS ================= -->
+
+<section class="section projects reveal">
+
+    <div class="mini">Our next milestones</div>
+
+    <h2 class="section-title">
+        What We Want To Build
+    </h2>
+
+    <div class="projects-grid">
+
+        <div class="project p1">
+            <i class="fa-solid fa-people-group"></i>
+            <h3>Community</h3>
+            <p>Teach families, parents & children.</p>
+        </div>
+
+        <div class="project p2">
+            <i class="fa-solid fa-heart"></i>
+            <h3>Charity</h3>
+            <p>Turn awareness into action.</p>
+        </div>
+
+        <div class="project p3">
+            <i class="fa-solid fa-flask"></i>
+            <h3>Research</h3>
+            <p>Ask. Investigate. Discover.</p>
+        </div>
+
+        <div class="project p4">
+            <i class="fa-solid fa-globe"></i>
+            <h3>Connections</h3>
+            <p>Bring people and ideas together.</p>
+        </div>
+
+        <div class="project p5">
+            <i class="fa-solid fa-calendar-days"></i>
+            <h3>Events</h3>
+            <p>Meet, learn, speak & collaborate.</p>
+        </div>
+
+        <div class="project p6">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <h3>More Learners</h3>
+            <p>Reach further. Teach further.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PEOPLE ================= -->
+
+<section class="section people reveal">
+
+    <div class="mini">One vision. Many hands.</div>
+
+    <h2 class="section-title">
+        You Have A Place Here.
+    </h2>
+
+    <div class="people-line">
+
+        <div class="person">
+            <i class="fa-solid fa-user-graduate"></i>
+            Learner
+        </div>
+
+        <div class="person">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            Teacher
+        </div>
+
+        <div class="person">
+            <i class="fa-solid fa-microscope"></i>
+            Professor
+        </div>
+
+        <div class="person">
+            <i class="fa-solid fa-gem"></i>
+            Investor
+        </div>
+
+        <div class="person">
+            <i class="fa-solid fa-crown"></i>
+            Leader
+        </div>
+
+        <div class="person">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+            Supporter
+        </div>
+
+        <div class="person">
+            <i class="fa-solid fa-star"></i>
+            Alumni
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTRIBUTION ================= -->
+
+<section class="section contribute reveal">
+
+    <div class="mini">Your contribution</div>
+
+    <h2>
+        What Can You Do?
+    </h2>
+
+    <p>
+        You don't need to have everything.
+        Bring what you have.
+    </p>
+
+    <!-- ================= ROLES ================= -->
+
+<section class="section roles reveal">
+
+    <div class="mini">Everyone can contribute</div>
+
+    <h2 class="section-title">
+        Your Role in MedGuide
+    </h2>
+
+    <div class="role-list">
+
+        <div class="role role-student">
+            <div class="role-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <div class="role-title">Student</div>
+            <div class="role-text">
+                Learn, share, tutor, create projects, volunteer and become an ambassador.
+            </div>
+        </div>
+
+        <div class="role role-teacher">
+            <div class="role-icon">
+                <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div class="role-title">Teacher</div>
+            <div class="role-text">
+                Support, advise, introduce opportunities, review our work and help us improve.
+            </div>
+        </div>
+
+        <div class="role role-professor">
+            <div class="role-icon">
+                <i class="fa-solid fa-microscope"></i>
+            </div>
+            <div class="role-title">Professor</div>
+            <div class="role-text">
+                Guide research, share experience, mentor students and strengthen our ideas.
+            </div>
+        </div>
+
+        <div class="role role-investor">
+            <div class="role-icon">
+                <i class="fa-solid fa-gem"></i>
+            </div>
+            <div class="role-title">Investor</div>
+            <div class="role-text">
+                Help us expand MedGuide, community projects, research and charity activities.
+            </div>
+        </div>
+
+        <div class="role role-leader">
+            <div class="role-icon">
+                <i class="fa-solid fa-crown"></i>
+            </div>
+            <div class="role-title">Leader</div>
+            <div class="role-text">
+                Open doors through opportunities, events, ideas, partnerships and connections.
+            </div>
+        </div>
+
+        <div class="role role-supporter">
+            <div class="role-icon">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+            </div>
+            <div class="role-title">Supporter</div>
+            <div class="role-text">
+                Collaborate, volunteer, share MedGuide and help us reach more people.
+            </div>
+        </div>
+
+        <div class="role role-alumni">
+            <div class="role-icon">
+                <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="role-title">Alumni</div>
+            <div class="role-text">
+                Share experience, offer guidance, create connections and inspire the next generation.
+            </div>
+        </div>
+
+        <div class="role role-anyone">
+            <div class="role-icon">
+                <i class="fa-solid fa-earth-africa"></i>
+            </div>
+            <div class="role-title">Anyone</div>
+            <div class="role-text">
+                Bring an idea, a skill, a connection or simply a willingness to help.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <div class="actions">
+
+        <div class="action">📚 Learn</div>
+
+        <div class="action">🧠 Share</div>
+
+        <div class="action">🎓 Tutor</div>
+
+        <div class="action">💡 Create</div>
+
+        <div class="action">🔬 Research</div>
+
+        <div class="action">🤝 Collaborate</div>
+
+        <div class="action">📢 Become an Ambassador</div>
+
+        <div class="action">💛 Support</div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FINAL ================= -->
+
+<section class="final reveal">
+
+    <div class="spark">✨</div>
+
+    <h2>
+        A Healthier Future Starts Together.
+    </h2>
+
+    <p>
+        One student. One idea. One community.
+    </p>
+
+    <strong>
+        Let's make it matter.
+    </strong>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* ================= HOME ================= */
+
+function goHome(){
+
+    /*
+       Change this filename if your MedGuide
+       homepage has a different name.
+    */
+
+    window.location.href = "index.html";
+
+}
+
+
+/* ================= SCROLL REVEAL ================= */
+
+const reveals = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(
+
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold:.15
+    }
+
+);
+
+reveals.forEach(element => observer.observe(element));
+
+
+/* ================= SMALL PARALLAX ================= */
+
+document.addEventListener("mousemove", e => {
+
+    const x = (e.clientX / window.innerWidth - .5) * 12;
+    const y = (e.clientY / window.innerHeight - .5) * 12;
+
+    document.querySelectorAll(".float").forEach((item,index)=>{
+
+        item.style.marginLeft =
+            `${x * ((index % 3)+1) / 3}px`;
+
+        item.style.marginTop =
+            `${y * ((index % 2)+1) / 3}px`;
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

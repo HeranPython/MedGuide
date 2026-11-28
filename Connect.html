@@ -1,0 +1,1941 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MedGuide — Connect</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+
+:root{
+    --bg:#f7fbff;
+    --text:#17233c;
+
+    --blue:#28a9ff;
+    --purple:#805cff;
+    --cyan:#24d8c5;
+    --pink:#ff4f9a;
+    --yellow:#ffd447;
+    --orange:#ff8a45;
+    --green:#45d483;
+
+    --shadow:0 15px 45px rgba(50,65,110,.09);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    font-family:'Nunito',sans-serif;
+    color:var(--text);
+
+    background:
+        radial-gradient(circle at 10% 15%,#dff5ff 0,transparent 25%),
+        radial-gradient(circle at 90% 20%,#eee7ff 0,transparent 28%),
+        radial-gradient(circle at 50% 100%,#e3fff9 0,transparent 32%),
+        var(--bg);
+
+    overflow-x:hidden;
+}
+
+
+/* =====================================================
+   TOP
+===================================================== */
+
+.top{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+
+    z-index:100;
+}
+
+.logo{
+    font-family:'Baloo 2',sans-serif;
+    font-size:29px;
+    font-weight:800;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--purple),
+            var(--pink)
+        );
+
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.controls{
+    display:flex;
+    gap:9px;
+}
+
+.control{
+    width:39px;
+    height:39px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.86);
+
+    box-shadow:
+        0 7px 22px rgba(42,62,110,.12);
+
+    cursor:pointer;
+
+    color:#394968;
+    font-size:15px;
+
+    transition:.25s;
+}
+
+.control:hover{
+    transform:translateY(-3px) scale(1.06);
+}
+
+
+/* =====================================================
+   NETWORK BACKGROUND
+===================================================== */
+
+.network{
+    position:fixed;
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:0;
+}
+
+.node{
+    position:absolute;
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    animation:
+        nodeFloat 6s ease-in-out infinite,
+        nodeGlow 2.5s ease-in-out infinite alternate;
+}
+
+.node:nth-child(1){
+    left:8%;
+    top:22%;
+    background:var(--blue);
+}
+
+.node:nth-child(2){
+    left:19%;
+    top:62%;
+    background:var(--pink);
+    animation-delay:1s;
+}
+
+.node:nth-child(3){
+    left:30%;
+    top:17%;
+    background:var(--yellow);
+    animation-delay:2s;
+}
+
+.node:nth-child(4){
+    left:43%;
+    top:76%;
+    background:var(--purple);
+    animation-delay:.5s;
+}
+
+.node:nth-child(5){
+    left:57%;
+    top:14%;
+    background:var(--cyan);
+    animation-delay:1.5s;
+}
+
+.node:nth-child(6){
+    left:70%;
+    top:63%;
+    background:var(--orange);
+    animation-delay:2.5s;
+}
+
+.node:nth-child(7){
+    left:82%;
+    top:23%;
+    background:var(--green);
+    animation-delay:1s;
+}
+
+.node:nth-child(8){
+    left:91%;
+    top:78%;
+    background:var(--pink);
+    animation-delay:3s;
+}
+
+.node:nth-child(9){
+    left:50%;
+    top:42%;
+    background:var(--blue);
+    animation-delay:1.8s;
+}
+
+.node:nth-child(10){
+    left:5%;
+    top:84%;
+    background:var(--purple);
+    animation-delay:2.2s;
+}
+
+@keyframes nodeFloat{
+
+    0%,100%{
+        transform:translate(0,0);
+    }
+
+    50%{
+        transform:translate(15px,-22px);
+    }
+}
+
+@keyframes nodeGlow{
+
+    from{
+        box-shadow:0 0 4px currentColor;
+        opacity:.45;
+    }
+
+    to{
+        box-shadow:0 0 20px currentColor;
+        opacity:1;
+    }
+}
+
+
+/* =====================================================
+   FLOATING SYMBOLS
+===================================================== */
+
+.symbol{
+    position:absolute;
+
+    font-size:20px;
+
+    opacity:.55;
+
+    animation:symbolFloat 9s ease-in-out infinite;
+}
+
+.s1{
+    left:12%;
+    top:38%;
+    color:var(--purple);
+}
+
+.s2{
+    left:87%;
+    top:45%;
+    color:var(--pink);
+    animation-delay:2s;
+}
+
+.s3{
+    left:25%;
+    top:84%;
+    color:var(--yellow);
+    animation-delay:4s;
+}
+
+.s4{
+    left:75%;
+    top:12%;
+    color:var(--cyan);
+    animation-delay:1s;
+}
+
+.s5{
+    left:46%;
+    top:20%;
+    color:var(--orange);
+    animation-delay:3s;
+}
+
+@keyframes symbolFloat{
+
+    0%,100%{
+        transform:translateY(0) rotate(0);
+    }
+
+    50%{
+        transform:translateY(-25px) rotate(15deg);
+    }
+}
+
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+main{
+    position:relative;
+    z-index:2;
+
+    width:min(1050px,92%);
+
+    margin:auto;
+
+    padding-top:105px;
+    padding-bottom:80px;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+
+    min-height:470px;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+}
+
+.mini{
+    font-size:14px;
+    font-weight:900;
+
+    letter-spacing:3px;
+
+    text-transform:uppercase;
+
+    color:var(--purple);
+
+    margin-bottom:10px;
+}
+
+.hero h1{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:clamp(65px,11vw,120px);
+
+    line-height:.9;
+
+    font-weight:800;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--blue),
+            var(--cyan),
+            var(--purple),
+            var(--pink)
+        );
+
+    -webkit-background-clip:text;
+
+    color:transparent;
+
+    background-size:250%;
+
+    animation:connectGradient 6s linear infinite;
+}
+
+@keyframes connectGradient{
+
+    to{
+        background-position:250% center;
+    }
+}
+
+.hero h2{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:29px;
+
+    margin-top:25px;
+}
+
+.hero p{
+
+    max-width:650px;
+
+    margin-top:8px;
+
+    font-size:17px;
+
+    line-height:1.6;
+
+    color:#68738a;
+}
+
+
+/* =====================================================
+   WELCOME
+===================================================== */
+
+.welcome{
+
+    margin:40px 0 70px;
+
+    text-align:center;
+
+    padding:50px 25px;
+
+    border-radius:38px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255,255,255,.9),
+            rgba(240,247,255,.78)
+        );
+
+    box-shadow:var(--shadow);
+
+    backdrop-filter:blur(15px);
+}
+
+.welcome-icon{
+
+    width:75px;
+    height:75px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:24px;
+
+    font-size:31px;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 13px 30px rgba(60,130,255,.25);
+
+    animation:welcomePulse 3s infinite;
+}
+
+@keyframes welcomePulse{
+
+    50%{
+        transform:scale(1.06) rotate(2deg);
+    }
+}
+
+.welcome h2{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:43px;
+
+    margin-top:18px;
+}
+
+.welcome h3{
+
+    font-size:22px;
+
+    color:var(--purple);
+
+    margin-top:2px;
+}
+
+.welcome p{
+
+    max-width:650px;
+
+    margin:12px auto 0;
+
+    color:#69748b;
+
+    line-height:1.65;
+
+    font-size:16px;
+}
+
+.welcome strong{
+
+    display:block;
+
+    margin-top:18px;
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:25px;
+
+    color:var(--pink);
+}
+
+
+/* =====================================================
+   NETWORK
+===================================================== */
+
+.network-section{
+
+    text-align:center;
+
+    margin:80px 0;
+}
+
+.section-title{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:44px;
+
+    margin-top:10px;
+}
+
+.network-map{
+
+    position:relative;
+
+    width:100%;
+    max-width:800px;
+
+    height:390px;
+
+    margin:30px auto 0;
+
+    border-radius:40px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(128,92,255,.09),
+            transparent 40%
+        );
+
+    overflow:hidden;
+}
+
+.network-map:before{
+
+    content:"";
+
+    position:absolute;
+
+    width:310px;
+    height:310px;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    border:1px dashed rgba(128,92,255,.22);
+
+    animation:rotateRing 20s linear infinite;
+}
+
+@keyframes rotateRing{
+
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+}
+
+.center-node{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:120px;
+    height:120px;
+
+    border-radius:50%;
+
+    display:flex;
+    flex-direction:column;
+
+    align-items:center;
+    justify-content:center;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--blue),
+            var(--purple)
+        );
+
+    box-shadow:
+        0 0 0 12px rgba(128,92,255,.07),
+        0 18px 45px rgba(70,80,180,.25);
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:20px;
+
+    z-index:4;
+}
+
+.center-node i{
+
+    font-size:28px;
+
+    margin-bottom:2px;
+}
+
+.connection{
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    height:1px;
+
+    transform-origin:left center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(128,92,255,.5),
+            rgba(128,92,255,0)
+        );
+
+    z-index:1;
+}
+
+.c1{
+    width:250px;
+    transform:rotate(-35deg);
+}
+
+.c2{
+    width:220px;
+    transform:rotate(32deg);
+}
+
+.c3{
+    width:250px;
+    transform:rotate(145deg);
+}
+
+.c4{
+    width:220px;
+    transform:rotate(215deg);
+}
+
+.c5{
+    width:170px;
+    transform:rotate(-105deg);
+}
+
+.person-node{
+
+    position:absolute;
+
+    width:76px;
+    height:76px;
+
+    border-radius:24px;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    background:white;
+
+    box-shadow:
+        0 10px 30px rgba(50,65,110,.10);
+
+    z-index:5;
+
+    font-size:11px;
+
+    font-weight:800;
+}
+
+.person-node i{
+
+    font-size:21px;
+
+    margin-bottom:5px;
+}
+
+.n1{
+    left:10%;
+    top:22%;
+    color:var(--blue);
+}
+
+.n2{
+    right:10%;
+    top:22%;
+    color:var(--pink);
+}
+
+.n3{
+    left:9%;
+    bottom:19%;
+    color:var(--green);
+}
+
+.n4{
+    right:9%;
+    bottom:19%;
+    color:var(--orange);
+}
+
+.n5{
+    left:42%;
+    top:5%;
+    color:var(--purple);
+}
+
+.n6{
+    left:42%;
+    bottom:3%;
+    color:var(--yellow);
+}
+
+
+/* =====================================================
+   FLOW
+===================================================== */
+
+.flow{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:30px;
+}
+
+.flow span{
+
+    padding:12px 18px;
+
+    border-radius:100px;
+
+    background:white;
+
+    box-shadow:
+        0 8px 24px rgba(50,65,110,.08);
+
+    font-weight:900;
+
+    transition:.25s;
+}
+
+.flow span:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.flow span:nth-child(1){color:var(--blue)}
+.flow span:nth-child(2){color:var(--purple)}
+.flow span:nth-child(3){color:var(--pink)}
+.flow span:nth-child(4){color:var(--green)}
+.flow span:nth-child(5){color:var(--orange)}
+
+
+/* =====================================================
+   WHAT ARE YOU BRINGING
+===================================================== */
+
+.bring{
+
+    text-align:center;
+
+    margin:90px 0;
+
+    padding:60px 25px;
+
+    border-radius:40px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef9ff,
+            #f3efff,
+            #fff0f8
+        );
+
+    box-shadow:var(--shadow);
+}
+
+.bring h2{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:46px;
+}
+
+.bring p{
+
+    color:#69748b;
+
+    margin-top:5px;
+}
+
+.ideas{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:14px;
+
+    margin-top:28px;
+}
+
+.idea{
+
+    border:none;
+
+    padding:14px 20px;
+
+    border-radius:18px;
+
+    background:white;
+
+    box-shadow:
+        0 8px 25px rgba(50,65,110,.08);
+
+    font-family:'Nunito',sans-serif;
+
+    font-weight:900;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.idea:hover{
+
+    transform:
+        translateY(-6px)
+        rotate(-1deg);
+
+}
+
+.idea i{
+
+    margin-right:7px;
+}
+
+#ideaMessage{
+
+    min-height:45px;
+
+    margin:28px auto 0;
+
+    max-width:600px;
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:23px;
+
+    color:var(--purple);
+
+    opacity:0;
+
+    transform:translateY(10px);
+
+    transition:.4s;
+}
+
+#ideaMessage.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact{
+
+    text-align:center;
+
+    margin-top:80px;
+}
+
+.contact h2{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:45px;
+}
+
+.contact-sub{
+
+    color:#69748b;
+
+    margin-top:4px;
+}
+
+.contact-grid{
+
+    max-width:850px;
+
+    margin:30px auto 0;
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:14px;
+}
+
+.contact-item{
+
+    display:flex;
+
+    align-items:center;
+
+    text-align:left;
+
+    padding:17px;
+
+    border-radius:24px;
+
+    background:white;
+
+    box-shadow:
+        0 9px 28px rgba(50,65,110,.07);
+
+    transition:.3s;
+
+    text-decoration:none;
+
+    color:var(--text);
+}
+
+.contact-item:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 15px 35px rgba(50,65,110,.12);
+}
+
+.contact-icon{
+
+    width:50px;
+    height:50px;
+
+    flex-shrink:0;
+
+    border-radius:17px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    font-size:21px;
+
+    margin-right:13px;
+}
+
+.contact-item h3{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:20px;
+}
+
+.contact-item p{
+
+    font-size:12px;
+
+    color:#7a8498;
+
+    margin-top:-2px;
+}
+
+.email .contact-icon{
+    background:#eaf7ff;
+    color:var(--blue);
+}
+
+/* FEEDBACK */
+
+.feddback .contact-icon{
+    background:#f0efff;
+    color:var(--purple);
+}
+
+/* RESEARCH */
+
+.research .contact-icon{
+    background:#eefbea;
+    color:var(--green);
+}
+
+/* VOLUNTEER */
+
+.volunteer .contact-icon{
+    background:#fff0f5;
+    color:var(--pink);
+}
+
+.collaborate .contact-icon{
+    background:#fff5dc;
+    color:#dba900;
+}
+
+/* TELEGRAM */
+
+.telegram .contact-icon{
+    background:#e8f7ff;
+    color:#229ed9;
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+.final{
+
+    text-align:center;
+
+    padding:100px 20px 30px;
+}
+
+.final-icon{
+
+    font-size:43px;
+
+    color:var(--yellow);
+
+    animation:finalSpark 2s infinite;
+}
+
+@keyframes finalSpark{
+
+    50%{
+        transform:
+            scale(1.25)
+            rotate(12deg);
+    }
+}
+
+.final h2{
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:44px;
+
+    margin-top:15px;
+}
+
+.final p{
+
+    color:#6d778d;
+
+    font-size:17px;
+
+    line-height:1.7;
+
+    max-width:600px;
+
+    margin:auto;
+}
+
+.final strong{
+
+    display:block;
+
+    margin-top:20px;
+
+    font-family:'Baloo 2',sans-serif;
+
+    font-size:24px;
+
+    color:var(--purple);
+}
+
+
+/* =====================================================
+   REVEAL
+===================================================== */
+
+.reveal{
+
+    opacity:0;
+
+    transform:translateY(35px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.reveal.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:700px){
+
+    .top{
+        padding:0 15px;
+    }
+
+    .logo{
+        font-size:24px;
+    }
+
+    .control{
+        width:35px;
+        height:35px;
+    }
+
+    main{
+        width:94%;
+    }
+
+    .hero{
+        min-height:430px;
+    }
+
+    .hero h1{
+        font-size:78px;
+    }
+
+    .hero h2{
+        font-size:24px;
+    }
+
+    .section-title{
+        font-size:35px;
+    }
+
+    .network-map{
+        height:350px;
+    }
+
+    .center-node{
+        width:100px;
+        height:100px;
+    }
+
+    .person-node{
+        width:64px;
+        height:64px;
+        font-size:9px;
+        border-radius:19px;
+    }
+
+    .person-node i{
+        font-size:18px;
+    }
+
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .welcome h2{
+        font-size:35px;
+    }
+
+    .bring h2{
+        font-size:38px;
+    }
+
+    .final h2{
+        font-size:35px;
+    }
+}
+
+@media(max-width:430px){
+
+    .hero h1{
+        font-size:68px;
+    }
+
+    .network-map{
+        height:320px;
+    }
+
+    .n1{left:3%}
+    .n2{right:3%}
+    .n3{left:3%}
+    .n4{right:3%}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     FLOATING NETWORK
+===================================================== -->
+
+<div class="network">
+
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+    <span class="node"></span>
+
+    <span class="symbol s1">✦</span>
+    <span class="symbol s2">◇</span>
+    <span class="symbol s3">✧</span>
+    <span class="symbol s4">✦</span>
+    <span class="symbol s5">◇</span>
+
+</div>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="top">
+
+    <div class="logo">
+        MedGuide
+    </div>
+
+    <div class="controls">
+
+        <button
+            class="control"
+            onclick="history.back()"
+            title="Back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </button>
+
+        <button
+            class="control"
+            onclick="history.forward()"
+            title="Forward">
+
+            <i class="fa-solid fa-arrow-right"></i>
+
+        </button>
+
+        <button
+            class="control"
+            onclick="goHome()"
+            title="Home">
+
+            <i class="fa-solid fa-house"></i>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<main>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="mini">
+        The door is open
+    </div>
+
+    <h1>
+        CONNECT
+    </h1>
+
+    <h2>
+        Great ideas grow when people connect.
+    </h2>
+
+    <p>
+        MedGuide started with students.
+        Now we're building a network of people
+        who believe a healthier future is something
+        we can create together.
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+     WELCOME
+===================================================== -->
+
+<section class="welcome reveal">
+
+    <div class="welcome-icon">
+
+        <i class="fa-solid fa-globe"></i>
+
+    </div>
+
+    <h2>
+        Welcome to the MedGuide Network
+    </h2>
+
+    <h3>
+        Keep going — you're making the right choice.
+    </h3>
+
+    <p>
+        Want to contribute? Have an idea?
+        Want to collaborate, volunteer, guide,
+        support, or simply be part of what we're building?
+    </p>
+
+    <strong>
+        Connect with us. We'd be more than happy to welcome you.
+    </strong>
+
+</section>
+
+
+<!-- =====================================================
+     NETWORK MAP
+===================================================== -->
+
+<section class="network-section reveal">
+
+    <div class="mini">
+        One vision. Many connections.
+    </div>
+
+    <h2 class="section-title">
+        The MedGuide Network
+    </h2>
+
+    <div class="network-map">
+
+        <div class="connection c1"></div>
+        <div class="connection c2"></div>
+        <div class="connection c3"></div>
+        <div class="connection c4"></div>
+        <div class="connection c5"></div>
+
+        <div class="center-node">
+
+            <i class="fa-solid fa-plus"></i>
+
+            MedGuide
+
+        </div>
+
+
+        <div class="person-node n1">
+
+            <i class="fa-solid fa-user-graduate"></i>
+
+            Students
+
+        </div>
+
+
+        <div class="person-node n2">
+
+            <i class="fa-solid fa-chalkboard-user"></i>
+
+            Teachers
+
+        </div>
+
+
+        <div class="person-node n3">
+
+            <i class="fa-solid fa-microscope"></i>
+
+            Researchers
+
+        </div>
+
+
+        <div class="person-node n4">
+
+            <i class="fa-solid fa-people-group"></i>
+
+            Communities
+
+        </div>
+
+
+        <div class="person-node n5">
+
+            <i class="fa-solid fa-lightbulb"></i>
+
+            Innovators
+
+        </div>
+
+
+        <div class="person-node n6">
+
+            <i class="fa-solid fa-handshake"></i>
+
+            Partners
+
+        </div>
+
+    </div>
+
+
+    <div class="flow">
+
+        <span>Learn</span>
+        <span>Meet</span>
+        <span>Share</span>
+        <span>Collaborate</span>
+        <span>Build</span>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHAT ARE YOU BRINGING
+===================================================== -->
+
+<section class="bring reveal">
+
+    <div class="mini">
+        Everyone brings something
+    </div>
+
+    <h2>
+        What are you bringing?
+    </h2>
+
+    <p>
+        You don't need everything. Bring what you have.
+    </p>
+
+
+    <div class="ideas">
+
+        <button
+            class="idea"
+            onclick="showIdea('idea')">
+
+            <i class="fa-solid fa-lightbulb"></i>
+            An Idea
+
+        </button>
+
+
+        <button
+            class="idea"
+            onclick="showIdea('skill')">
+
+            <i class="fa-solid fa-screwdriver-wrench"></i>
+            A Skill
+
+        </button>
+
+
+        <button
+            class="idea"
+            onclick="showIdea('experience')">
+
+            <i class="fa-solid fa-star"></i>
+            Experience
+
+        </button>
+
+
+        <button
+            class="idea"
+            onclick="showIdea('time')">
+
+            <i class="fa-solid fa-clock"></i>
+            Time
+
+        </button>
+
+
+        <button
+            class="idea"
+            onclick="showIdea('knowledge')">
+
+            <i class="fa-solid fa-book-open"></i>
+            Knowledge
+
+        </button>
+
+
+        <button
+            class="idea"
+            onclick="showIdea('connection')">
+
+            <i class="fa-solid fa-link"></i>
+            A Connection
+
+        </button>
+
+
+        <button
+            class="idea"
+            onclick="showIdea('support')">
+
+            <i class="fa-solid fa-heart"></i>
+            Support
+
+        </button>
+
+    </div>
+
+
+    <div id="ideaMessage"></div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section class="contact reveal">
+
+    <div class="mini">
+        Let's stay connected
+    </div>
+
+    <h2>
+        Find Us. Talk To Us.
+    </h2>
+
+    <p class="contact-sub">
+        Have a question, idea, opportunity, or collaboration?
+        We'd love to hear from you.
+    </p>
+
+
+    <div class="contact-grid">
+
+
+        <!-- REACH OUT -->
+
+        <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=medguide205@gmail.com&su=MedGuide%20-%20Reach%20Out"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item email">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-envelope"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Reach out!</h3>
+
+                <p>
+                    Ideas, partnerships & inquiries
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- FEEDBACK -->
+
+        <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=medguide205@gmail.com&su=MedGuide%20-%20Feedback"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item feddback">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-comment-dots"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Feed back</h3>
+
+                <p>
+                    Health knowledge & student content
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- RESEARCH -->
+
+        <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=medguide205@gmail.com&su=MedGuide%20-%20Research"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item research">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-microscope"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Research</h3>
+
+                <p>
+                    Research ideas, questions & opportunities
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- VOLUNTEER -->
+
+        <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=medguide205@gmail.com&su=MedGuide%20-%20Volunteer"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item volunteer">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-hand-holding-heart"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Volunteer</h3>
+
+                <p>
+                    Join us, contribute & make an impact
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- COLLABORATION -->
+
+        <a
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=medguide205@gmail.com&su=MedGuide%20-%20Collaboration"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item collaborate">
+
+            <div class="contact-icon">
+
+                <i class="fa-solid fa-handshake"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Collaborate</h3>
+
+                <p>
+                    Let's build something together
+                </p>
+
+            </div>
+
+        </a>
+
+
+        <!-- TELEGRAM -->
+
+        <a
+            href="https://t.me/+cakVSAsy1ZFIZTAO"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item telegram">
+
+            <div class="contact-icon">
+
+                <i class="fa-brands fa-telegram"></i>
+
+            </div>
+
+            <div>
+
+                <h3>Telegram</h3>
+
+                <p>
+                    Join the MedGuide community
+                </p>
+
+            </div>
+
+        </a>
+
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<section class="final reveal">
+
+    <div class="final-icon">
+        ✨
+    </div>
+
+    <h2>
+        MedGuide started with students.
+    </h2>
+
+    <p>
+        It can grow with a community.
+        You bring what you can.
+        We build what we can.
+    </p>
+
+    <strong>
+        Together, we go further. 🌍
+    </strong>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function goHome(){
+
+    /*
+       Change this if your homepage
+       has a different filename.
+    */
+
+    window.location.href = "index.html";
+
+}
+
+
+/* =====================================================
+   CONTRIBUTION MESSAGE
+===================================================== */
+
+function showIdea(type){
+
+    const message =
+        document.getElementById("ideaMessage");
+
+    const messages = {
+
+        idea:
+        "💡 Have an idea? Bring it. A small idea can open a big door.",
+
+        skill:
+        "🛠️ Have a skill? Use it to teach, design, code, research or build.",
+
+        experience:
+        "⭐ Have experience? Someone else can learn from your journey.",
+
+        time:
+        "⏳ Have time? Volunteer, tutor, help or simply show up.",
+
+        knowledge:
+        "📚 Have knowledge? Share it. Knowledge grows when it moves.",
+
+        connection:
+        "🔗 Know someone who could help? Connect us.",
+
+        support:
+        "💛 Believe in the vision? Your support can help it travel further."
+
+    };
+
+
+    message.textContent = messages[type];
+
+    message.classList.remove("show");
+
+    setTimeout(() => {
+
+        message.classList.add("show");
+
+    },50);
+
+}
+
+
+/* =====================================================
+   SCROLL REVEAL
+===================================================== */
+
+const reveals =
+    document.querySelectorAll(".reveal");
+
+
+const observer =
+    new IntersectionObserver(
+
+        entries => {
+
+            entries.forEach(entry => {
+
+                if(entry.isIntersecting){
+
+                    entry.target.classList.add("show");
+
+                }
+
+            });
+
+        },
+
+        {
+            threshold:.15
+        }
+
+    );
+
+
+reveals.forEach(
+    element => observer.observe(element)
+);
+
+
+/* =====================================================
+   MOUSE MOVEMENT
+===================================================== */
+
+document.addEventListener(
+    "mousemove",
+    e => {
+
+        const x =
+            (e.clientX /
+            window.innerWidth - .5) * 10;
+
+        const y =
+            (e.clientY /
+            window.innerHeight - .5) * 10;
+
+
+        document
+        .querySelectorAll(".symbol")
+        .forEach((item,index)=>{
+
+            item.style.transform =
+                `translate(
+                    ${x * (index+1)/3}px,
+                    ${y * (index+1)/3}px
+                )`;
+
+        });
+
+    }
+);
+
+</script>
+
+</body>
+</html>
+
+
